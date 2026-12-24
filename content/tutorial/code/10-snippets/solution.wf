@@ -1,0 +1,22 @@
+<script lang="ts">
+  let people = $state([
+    { id: 1, name: "Ada", role: "Engineer" },
+    { id: 2, name: "Grace", role: "Admiral" },
+  ])
+</script>
+
+{#snippet card(name: string, role: string)}
+  <div class="card">
+    <strong>{name}</strong>
+    <span>{role}</span>
+  </div>
+{/snippet}
+
+{#each people as p (p.id)}
+  {@render card(p.name, p.role)}
+{/each}
+{@render card("You", "Learning Wingfold")}
+
+<style>
+  .card { display: flex; gap: 8px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 10px; margin: 6px 0 }
+</style>

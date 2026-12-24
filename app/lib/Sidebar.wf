@@ -1,0 +1,21 @@
+<script lang="ts">
+  import { nav } from "./nav.ts"
+  import { href, locale } from "../$i18n.ts"
+  let { current }: { current: string } = $props()
+  let lang = $derived(locale() === "ja" ? "ja" : "en")
+</script>
+
+<nav class="space-y-8 py-8 text-sm" aria-label="Docs">
+  {#each nav as g (g.id)}
+    <section>
+      <h2 class="mb-2.5 px-3 text-xs font-semibold tracking-wider text-zinc-900 uppercase dark:text-white">{lang === "ja" ? g.ja : g.en}</h2>
+      <ul class="space-y-0.5 border-l border-zinc-200 dark:border-white/10">
+        {#each g.pages as p (p.slug)}
+          <li>
+            <a href={href("/docs/" + p.slug)} data-active={p.slug === current} class="-ml-px block border-l border-transparent py-1.5 pr-2 pl-4 text-zinc-600 transition hover:border-zinc-400 hover:text-zinc-900 data-active:border-brand-500 data-active:font-medium data-active:text-brand-600 dark:text-zinc-400 dark:hover:border-zinc-500 dark:hover:text-white dark:data-active:border-brand-400 dark:data-active:text-brand-300">{lang === "ja" ? p.ja : p.en}</a>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+</nav>

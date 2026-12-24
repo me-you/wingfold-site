@@ -1,0 +1,11 @@
+<script lang="ts">
+  let fruits = $state([
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+    { id: 3, name: "Cherry" },
+  ])
+</script>
+
+<ul>
+  <li>{fruits[0].name}</li>
+</ul>

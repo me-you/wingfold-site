@@ -1,0 +1,9 @@
+<script lang="ts">
+  let count = $state(1)
+  let double = $derived(count * 2)
+  let square = $derived(count * count)
+</script>
+
+<button onclick={() => count++}>+1</button>
+<p>{count} × 2 = {double}</p>
+<p>{count}² = {square}</p>

@@ -1,0 +1,17 @@
+<script lang="ts">
+  let seconds = $state(0)
+  let running = $state(true)
+
+  $effect(() => {
+    if (!running) return
+    const timer = setInterval(() => seconds++, 1000)
+    return () => clearInterval(timer)
+  })
+
+  $effect(() => {
+    console.log("seconds:", seconds)
+  })
+</script>
+
+<p>{seconds} s</p>
+<button onclick={() => (running = !running)}>{running ? "Pause" : "Resume"}</button>

@@ -1,0 +1,11 @@
+<script lang="ts">
+  let { params, data }: { params: { id: string }; data: { name: string; role: string } | undefined } = $props()
+</script>
+
+{#if data}
+  <h1>{data.name}</h1>
+  <p>#{params.id} · {data.role}</p>
+{:else}
+  <h1>No user #{params.id}</h1>
+{/if}
+<p><a href="#/users">← all users</a></p>

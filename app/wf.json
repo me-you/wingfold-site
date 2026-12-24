@@ -1,0 +1,10 @@
+{
+  "runtimes": ["bun", "workers"],
+  "i18n": {
+    "locales": ["en", "ja"],
+    "default": "en"
+  },
+  "css": {
+    "safelist": ["pg-*", "search-*"]
+  }
+}

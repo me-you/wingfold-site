@@ -1,0 +1,18 @@
+<script lang="ts">
+  function wait(ms: number): Promise<string> {
+    return new Promise((resolve, reject) =>
+      setTimeout(() => (Math.random() < 0.8 ? resolve("Loaded after " + ms + " ms") : reject(new Error("Unlucky"))), ms),
+    )
+  }
+  let result = $state(wait(1000))
+</script>
+
+<button onclick={() => (result = wait(1000))}>Load again</button>
+
+{#await result}
+  <p>Loading…</p>
+{:then text}
+  <p>{text}</p>
+{:catch e}
+  <p style="color: crimson">{e.message}</p>
+{/await}

@@ -1,0 +1,32 @@
+<script lang="ts">
+  import type { Block } from "./md.ts"
+  import { href, t } from "../$i18n.ts"
+  let { block, flat = false }: { block: Block; flat?: boolean } = $props()
+  let tabbed = $derived(block.group === "pm" || block.group === "rt")
+</script>
+
+<div class="code-block group relative max-w-full min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-[#0d1117] shadow-lg shadow-zinc-950/10 ring-1 ring-white/5 {flat ? '' : 'my-6'}">
+  <div class="flex h-10 items-center gap-1 border-b border-white/10 bg-white/[0.03] pr-2 pl-3">
+    {#if tabbed}
+      {#each block.tabs ?? [] as tab (tab.id)}
+        <button type="button" class="tab-btn h-full px-3 font-mono text-xs text-zinc-400 transition hover:text-zinc-100" data-set={block.group} data-value={tab.id}>{tab.label}</button>
+      {/each}
+    {:else}
+      <span class="flex gap-1.5 pr-2" aria-hidden="true"><i class="size-2.5 rounded-full bg-zinc-700"></i><i class="size-2.5 rounded-full bg-zinc-700"></i><i class="size-2.5 rounded-full bg-zinc-700"></i></span>
+      <span class="font-mono text-xs text-zinc-500">{block.lang}</span>
+    {/if}
+    {#if block.play}
+      <a href="{href('/playground')}#files={block.play}" target="_blank" rel="noopener" class="ml-auto flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-brand-300 transition hover:bg-white/10 hover:text-white">
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"></path></svg>
+        {t("code.run")}
+      </a>
+    {/if}
+    <button type="button" data-action="copy" class="{block.play ? '' : 'ml-auto '} flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-zinc-400 opacity-70 transition hover:bg-white/10 hover:text-white group-hover:opacity-100" aria-label={t("code.copy")}>
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      <span data-copy-label>{t("code.copy")}</span>
+    </button>
+  </div>
+  {#each block.tabs ?? [] as tab (tab.id)}
+    <pre class="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-[1.7] text-[#e6edf3] {tabbed ? 'tab-panel' : ''}" data-tab={tabbed ? block.group : undefined} data-value={tabbed ? tab.id : undefined}><code>{#each tab.lines as line (line.k)}<span class="block min-h-[1.7em]">{#each line.s as s (s.k)}<span style="color: {s.c}">{s.v}</span>{/each}</span>{/each}</code></pre>
+  {/each}
+</div>

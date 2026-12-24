@@ -1,0 +1,10 @@
+<script lang="ts">
+  import { users } from "./people.wf.ts"
+</script>
+
+<h1>Users</h1>
+<ul>
+  {#each users as u (u.id)}
+    <li><a href={"#/users/" + u.id}>{u.name}</a></li>
+  {/each}
+</ul>

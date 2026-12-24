@@ -1,0 +1,33 @@
+<script lang="ts">
+  // A small single-page app: a layout, a list, a page per item (loaded lazily, with data),
+  // and a page for unknown paths. Hash mode, so it also runs inside this preview.
+  import { createRouter, lazy } from "@wingfold/runtime/spa"
+  import Layout from "./Layout.wf"
+  import Home from "./Home.wf"
+  import Users from "./Users.wf"
+  import NotFound from "./NotFound.wf"
+  import { findUser } from "./people.wf.ts"
+
+  let view = $state<HTMLElement | null>(null)
+
+  $effect(() => {
+    if (!view) return
+    const router = createRouter({
+      mode: "hash",
+      layout: Layout,
+      routes: [
+        { path: "/", component: Home },
+        { path: "/users", component: Users },
+        {
+          path: "/users/:id",
+          component: lazy(() => import("./User.wf")),
+          load: ({ params }) => findUser(Number(params.id)),
+        },
+      ],
+      notFound: NotFound,
+    }).mount(view)
+    return () => router.destroy()
+  })
+</script>
+
+<div bind:this={view}></div>

@@ -1,0 +1,22 @@
+<script lang="ts">
+  let fruits = $state([
+    { id: 1, name: "Apple" },
+    { id: 2, name: "Banana" },
+    { id: 3, name: "Cherry" },
+  ])
+  let next = 4
+
+  function add() {
+    fruits.push({ id: next, name: "Fruit " + next })
+    next++
+  }
+</script>
+
+<button onclick={add}>Add</button>
+<ul>
+  {#each fruits as fruit (fruit.id)}
+    <li>{fruit.name}</li>
+  {:else}
+    <li>No fruit</li>
+  {/each}
+</ul>

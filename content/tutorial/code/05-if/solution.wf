@@ -1,0 +1,13 @@
+<script lang="ts">
+  let count = $state(0)
+</script>
+
+<button onclick={() => count++}>Clicked {count} times</button>
+
+{#if count >= 10}
+  <p>That is a lot of clicks!</p>
+{:else if count >= 5}
+  <p>Halfway there.</p>
+{:else}
+  <p>Keep clicking…</p>
+{/if}

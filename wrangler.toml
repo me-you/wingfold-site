@@ -1,0 +1,19 @@
+# Cloudflare Workers: the Kit server for Workers (dist/server/workers.js) and the
+# built files (dist/client) as Workers Static Assets. Prerendered pages are files,
+# so they are served without running the Worker.
+#
+#   bunx wrangler@4 login        # once
+#   bun run deploy               # build, then deploy → https://www.wingfold.dev
+#
+# The zone wingfold.dev has to be active in the same Cloudflare account; the deploy then
+# makes the DNS record and the certificate for the custom domain. wingfold.dev (without
+# www) is sent to www by a Redirect Rule of the zone, not by this Worker.
+name = "wingfold-docs"
+main = "dist/server/workers.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "www.wingfold.dev", custom_domain = true }]
+
+[assets]
+directory = "dist/client"

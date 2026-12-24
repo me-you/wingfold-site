@@ -1,0 +1,6 @@
+<script lang="ts">
+  let { path }: { path: string } = $props()
+</script>
+
+<h1>Not found</h1>
+<p>Nothing at {path}.</p>

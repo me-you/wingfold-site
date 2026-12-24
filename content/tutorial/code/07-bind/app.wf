@@ -1,0 +1,6 @@
+<script lang="ts">
+  let name = $state("")
+</script>
+
+<input placeholder="Your name" />
+<p>Hello, {name || "stranger"}!</p>

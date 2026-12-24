@@ -1,0 +1,19 @@
+<script lang="ts">
+  import { isActive, route } from "@wingfold/runtime/spa"
+  let { children }: { children: Snippet } = $props()
+  let visits = $state(0)
+</script>
+
+<nav>
+  <a href="#/" class:on={isActive("/", true)}>Home</a>
+  <a href="#/users" class:on={isActive("/users")}>Users</a>
+  <a href="#/nowhere">Missing</a>
+</nav>
+<p class="where">at {route().path} · <button onclick={() => visits++}>layout state: {visits}</button></p>
+<main>{@render children()}</main>
+
+<style>
+  nav { display: flex; gap: 1rem }
+  .on { font-weight: 700 }
+  .where { color: gray; font-size: .9em }
+</style>

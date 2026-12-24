@@ -1,0 +1,28 @@
+# On every push and pull request: the build (the docs, the Playground's compiler and
+# the pages), the types, and the checks of the documentation.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown # the Playground's compiler
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: playground/compiler
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run check
+      - run: bun run test

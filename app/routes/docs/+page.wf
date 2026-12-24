@@ -1,0 +1,31 @@
+<script lang="ts">
+  import { nav } from "../../lib/nav.ts"
+  import { href, locale, t } from "../../$i18n.ts"
+  let lang = $derived(locale() === "ja" ? "ja" : "en")
+</script>
+
+<section class="relative isolate overflow-hidden border-b border-zinc-200/70 dark:border-white/10">
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">{t("docs.title")}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("docs.lead")}</p>
+    <button type="button" data-action="search" class="mt-8 flex h-12 w-full max-w-md items-center gap-3 rounded-full border border-zinc-200 bg-white px-5 text-left text-zinc-500 shadow-sm transition hover:border-brand-300 dark:border-white/10 dark:bg-white/5 dark:text-zinc-400">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      {t("search.placeholder")}
+      <kbd class="ml-auto rounded-md border border-zinc-200 px-1.5 text-xs text-zinc-400 dark:border-white/10">⌘K</kbd>
+    </button>
+  </div>
+</section>
+
+<div class="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+  {#each nav as g (g.id)}
+    <section class="rounded-2xl border border-zinc-200 p-6 transition hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/30">
+      <h2 class="font-semibold text-zinc-950 dark:text-white">{lang === "ja" ? g.ja : g.en}</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {#each g.pages as p (p.slug)}
+          <li><a href={href("/docs/" + p.slug)} class="text-zinc-600 transition hover:text-brand-600 dark:text-zinc-400 dark:hover:text-brand-300">{lang === "ja" ? p.ja : p.en}</a></li>
+        {/each}
+      </ul>
+    </section>
+  {/each}
+</div>

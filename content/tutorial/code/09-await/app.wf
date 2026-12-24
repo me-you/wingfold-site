@@ -1,0 +1,8 @@
+<script lang="ts">
+  function wait(ms: number): Promise<string> {
+    return new Promise((resolve) => setTimeout(() => resolve("Loaded after " + ms + " ms"), ms))
+  }
+  let result = $state(wait(1000))
+</script>
+
+<button onclick={() => (result = wait(1000))}>Load again</button>

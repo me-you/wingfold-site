@@ -1,0 +1,6 @@
+<script lang="ts">
+  import type { Run } from "./md.ts"
+  let { runs }: { runs: Run[] } = $props()
+</script>
+
+{#each runs as r (r.k)}{#if r.href}<a href={r.href} class="font-medium text-brand-600 underline decoration-brand-500/30 underline-offset-[3px] transition hover:decoration-brand-500 dark:text-brand-300">{#if r.code}<code class="rounded-md bg-brand-50 px-1.5 py-0.5 font-mono text-[0.86em] dark:bg-brand-500/10">{r.v}</code>{:else}{r.v}{/if}</a>{:else if r.code}<code class="rounded-md border border-zinc-200/80 bg-zinc-100/80 px-1.5 py-0.5 font-mono text-[0.86em] text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200">{r.v}</code>{:else if r.b}<strong class="font-semibold text-zinc-900 dark:text-white">{r.v}</strong>{:else if r.i}<em>{r.v}</em>{:else}{r.v}{/if}{/each}

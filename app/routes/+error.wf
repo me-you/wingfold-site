@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { href, t } from "../$i18n.ts"
+  let { error }: { error: { status: number; message: string } } = $props()
+</script>
+
+<section class="relative isolate flex min-h-[70vh] items-center overflow-hidden">
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="mx-auto max-w-xl px-4 py-24 text-center">
+    <p class="text-gradient text-8xl font-bold tracking-tight">{error.status}</p>
+    <p class="mt-6 text-lg text-zinc-600 dark:text-zinc-400">{error.message}</p>
+    <a href={href("/")} class="mt-10 inline-flex h-12 items-center rounded-full bg-zinc-950 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950">{t("error.home")}</a>
+  </div>
+</section>

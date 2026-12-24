@@ -1,0 +1,19 @@
+<script lang="ts">
+  let { size = 28 }: { size?: number } = $props()
+</script>
+
+<svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="wf-wing-a" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B7CF6"></stop>
+      <stop offset="1" stop-color="#5B5BF0"></stop>
+    </linearGradient>
+    <linearGradient id="wf-wing-b" x1="12" y1="10" x2="30" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"></stop>
+      <stop offset="1" stop-color="#818CF8"></stop>
+    </linearGradient>
+  </defs>
+  <path d="M3 6.5c0-1.1 1.2-1.8 2.2-1.2L17 12.4v15.2L4 19.8a2 2 0 0 1-1-1.7V6.5Z" fill="url(#wf-wing-a)"></path>
+  <path d="M17 12.4 27.8 5.9c1-.6 2.2.1 2.2 1.3v10.4a2 2 0 0 1-1 1.7L17 27.6V12.4Z" fill="url(#wf-wing-b)" opacity=".92"></path>
+  <path d="M17 12.4v15.2" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"></path>
+</svg>

@@ -1,0 +1,13 @@
+<script lang="ts">
+  // The site's main links for small screens: the menu button opens it on pages without the docs
+  // sidebar, and the docs sidebar shows it at its top.
+  import { href, t } from "../$i18n.ts"
+</script>
+
+<ul class="space-y-1 text-[15px] font-medium">
+  <li><a href={href("/docs/introduction")} class="block rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5">{t("nav.docs")}</a></li>
+  <li><a href={href("/tutorial")} class="block rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5">{t("nav.tutorial")}</a></li>
+  <li><a href={href("/playground")} class="block rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5">{t("nav.playground")}</a></li>
+  <li><a href={href("/examples")} class="block rounded-lg px-3 py-2 text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5">{t("nav.examples")}</a></li>
+  <li><button type="button" data-action="lang" class="block w-full rounded-lg px-3 py-2 text-left text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-white/5">{t("lang.other")}</button></li>
+</ul>

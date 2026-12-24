@@ -1,0 +1,7 @@
+<script lang="ts">
+  let seconds = $state(0)
+  let running = $state(true)
+</script>
+
+<p>{seconds} s</p>
+<button onclick={() => (running = !running)}>{running ? "Pause" : "Resume"}</button>

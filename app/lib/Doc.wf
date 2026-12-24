@@ -1,0 +1,67 @@
+<script lang="ts">
+  import Inline from "./Inline.wf"
+  import Code from "./Code.wf"
+  import type { Block } from "./md.ts"
+  let { blocks }: { blocks: Block[] } = $props()
+</script>
+
+{#each blocks as b (b.k)}
+  {#if b.t === "h" && b.d === 2}
+    <h2 id={b.id} class="group mt-14 mb-4 scroll-mt-24 border-t border-zinc-200/70 pt-10 text-2xl font-semibold tracking-tight text-zinc-900 first:mt-0 first:border-0 first:pt-0 dark:border-white/10 dark:text-white"><a href="#{b.id}" class="relative no-underline"><span class="absolute top-0 -left-6 hidden pr-2 text-brand-400 opacity-0 transition group-hover:opacity-100 lg:inline" aria-hidden="true">#</span><Inline runs={b.r ?? []} /></a></h2>
+  {:else if b.t === "h" && b.d === 3}
+    <h3 id={b.id} class="group mt-10 mb-3 scroll-mt-24 text-lg font-semibold tracking-tight text-zinc-900 dark:text-white"><a href="#{b.id}" class="relative no-underline"><span class="absolute top-0 -left-5 hidden pr-2 text-brand-400 opacity-0 transition group-hover:opacity-100 lg:inline" aria-hidden="true">#</span><Inline runs={b.r ?? []} /></a></h3>
+  {:else if b.t === "h"}
+    <h4 id={b.id} class="mt-8 mb-2 scroll-mt-24 font-semibold text-zinc-900 dark:text-white"><Inline runs={b.r ?? []} /></h4>
+  {:else if b.t === "p"}
+    <p class="my-4 leading-7"><Inline runs={b.r ?? []} /></p>
+  {:else if b.t === "list" && b.o}
+    <ol class="my-5 list-decimal space-y-2 pl-6 leading-7 marker:font-medium marker:text-zinc-400">
+      {#each b.items ?? [] as it (it.k)}
+        <li class="pl-1" style="margin-left: {it.d * 1.25}rem"><Inline runs={it.r} /></li>
+      {/each}
+    </ol>
+  {:else if b.t === "list"}
+    <ul class="my-5 space-y-2 leading-7">
+      {#each b.items ?? [] as it (it.k)}
+        <li class="relative pl-5 before:absolute before:top-[0.7em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-brand-400/70" style="margin-left: {it.d * 1.25}rem"><Inline runs={it.r} /></li>
+      {/each}
+    </ul>
+  {:else if b.t === "code"}
+    <Code block={b} />
+  {:else if b.t === "table"}
+    <div class="my-6 overflow-x-auto rounded-xl border border-zinc-200 dark:border-white/10">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead class="bg-zinc-50 text-zinc-900 dark:bg-white/[0.03] dark:text-white">
+          <tr>
+            {#each b.head ?? [] as cell (cell.k)}
+              <th class="px-4 py-3 font-semibold whitespace-nowrap"><Inline runs={cell.r} /></th>
+            {/each}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-100 dark:divide-white/5">
+          {#each b.rows ?? [] as row (row.k)}
+            <tr class="transition hover:bg-zinc-50/60 dark:hover:bg-white/[0.02]">
+              {#each row.c as cell (cell.k)}
+                <td class="px-4 py-3 align-top leading-6"><Inline runs={cell.r} /></td>
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  {:else if b.t === "quote" && b.kind === "warning"}
+    <div class="my-6 flex gap-3 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3.5 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/5 dark:text-amber-100">
+      <svg class="mt-0.5 size-5 shrink-0 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path><path d="M12 9v4M12 17h.01"></path></svg>
+      <p class="leading-7"><Inline runs={b.r ?? []} /></p>
+    </div>
+  {:else if b.t === "quote" && b.kind}
+    <div class="my-6 flex gap-3 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-3.5 text-brand-900 dark:border-brand-400/20 dark:bg-brand-500/[0.07] dark:text-brand-100">
+      <svg class="mt-0.5 size-5 shrink-0 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+      <p class="leading-7"><Inline runs={b.r ?? []} /></p>
+    </div>
+  {:else if b.t === "quote"}
+    <blockquote class="my-6 border-l-2 border-brand-300 pl-4 text-zinc-600 italic dark:border-brand-500/50 dark:text-zinc-400"><Inline runs={b.r ?? []} /></blockquote>
+  {:else if b.t === "hr"}
+    <hr class="my-10 border-zinc-200 dark:border-white/10" />
+  {/if}
+{/each}

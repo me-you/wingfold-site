@@ -1,0 +1,33 @@
+<script lang="ts">
+  import { href, t } from "../../$i18n.ts"
+  import type { ExamplesData } from "./+page.ts"
+  let { data }: { data: ExamplesData } = $props()
+  const label = (id: string) => (id === "basics" ? t("examples.basics") : id === "lists" ? t("examples.lists") : id === "apps" ? t("examples.apps") : t("examples.more"))
+</script>
+
+<section class="relative isolate overflow-hidden border-b border-zinc-200/70 dark:border-white/10">
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">{t("examples.title")}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("examples.lead")}</p>
+  </div>
+</section>
+
+<div class="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8">
+  {#each data.groups as g (g.id)}
+    <section>
+      <h2 class="text-xl font-semibold text-zinc-950 dark:text-white">{label(g.id)}</h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {#each g.items as e (e.slug)}
+          <a href={href("/examples/" + e.slug)} class="group overflow-hidden rounded-2xl border border-zinc-200 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/40">
+            <pre class="h-36 overflow-hidden bg-[#0d1117] px-4 py-3 font-mono text-[11.5px] leading-5 text-zinc-400 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]">{#each e.preview as line (line.k)}<span class="block min-h-5">{line.v}</span>{/each}</pre>
+            <div class="flex items-center justify-between px-5 py-4">
+              <span class="font-mono text-sm font-medium text-zinc-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">{e.file}</span>
+              <span class="text-xs text-zinc-400">{e.lines} {t("examples.lines")}</span>
+            </div>
+          </a>
+        {/each}
+      </div>
+    </section>
+  {/each}
+</div>

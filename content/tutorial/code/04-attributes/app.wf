@@ -1,0 +1,14 @@
+<script lang="ts">
+  let size = $state(24)
+  let on = $state(false)
+</script>
+
+<button onclick={() => (on = !on)}>Toggle</button>
+<button onclick={() => (size += 4)}>Bigger</button>
+
+<p class="label" style="font-size: {size}px">Hello</p>
+
+<style>
+  .label { transition: color 0.2s }
+  .on { color: rebeccapurple }
+</style>

@@ -1,0 +1,12 @@
+<script lang="ts">
+  // In a Kit app this file is app/routes/users/[id]/+page.wf.
+  // Kit passes `data` (what load returned on the server) and `params`.
+  // Here they have stand-in values, so the page can run in the browser.
+  let {
+    data = { name: "Ada", joined: 2015 },
+    params = { id: "1" },
+  }: { data?: { name: string; joined: number }; params?: { id: string } } = $props()
+</script>
+
+<h1>{data.name}</h1>
+<p>User #{params.id}, joined in {data.joined}</p>

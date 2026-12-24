@@ -1,0 +1,229 @@
+<script lang="ts">
+  import Code from "../lib/Code.wf"
+  import Doc from "../lib/Doc.wf"
+  import Logo from "../lib/Logo.wf"
+  import { href, t } from "../$i18n.ts"
+  import type { Home } from "./+page.ts"
+  let { data }: { data: Home } = $props()
+</script>
+
+<!-- Hero -->
+<section class="relative isolate overflow-hidden">
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="absolute top-[-12rem] left-1/2 -z-10 h-[36rem] w-[72rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand-400/35 via-violet-400/25 to-sky-300/30 blur-3xl dark:from-brand-600/30 dark:via-violet-600/20 dark:to-sky-500/20" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 pt-20 pb-24 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8 lg:pt-28 lg:pb-32">
+    <div class="min-w-0 animate-fade-up">
+      <a href={href("/docs/introduction")} class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 py-1 pr-3 pl-1 text-xs font-medium text-brand-700 shadow-sm backdrop-blur transition hover:border-brand-300 dark:border-brand-400/50 dark:bg-brand-500/25 dark:text-white dark:shadow-none dark:hover:border-brand-300/70 dark:hover:bg-brand-500/35">
+        <span class="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] text-white">New</span>
+        {t("home.badge")}
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+      <p class="mt-8 text-sm font-semibold tracking-wide text-brand-600 dark:text-brand-300">{t("home.kind")}</p>
+      <h1 class="mt-3 text-5xl font-bold tracking-tight text-zinc-950 sm:text-6xl lg:text-7xl dark:text-white">
+        <span class="block">{t("home.title1")}</span>
+        <span class="text-gradient block pb-2">{t("home.title2")}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("home.lead")}</p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href={href("/docs/setup")} class="inline-flex h-12 items-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-semibold text-white shadow-lg shadow-zinc-950/20 transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">
+          {t("home.start")}
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href={href("/playground")} class="inline-flex h-12 items-center gap-2 rounded-full border border-zinc-300 bg-white/70 px-6 text-sm font-semibold text-zinc-800 backdrop-blur transition hover:-translate-y-0.5 hover:border-zinc-400 dark:border-brand-400/40 dark:bg-brand-500/15 dark:text-brand-100 dark:shadow-lg dark:shadow-brand-500/10 dark:hover:border-brand-300/60 dark:hover:bg-brand-500/25">{t("home.playground")}</a>
+      </div>
+    </div>
+
+    <div class="relative min-w-0 animate-fade-up [animation-delay:120ms]">
+      <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand-500/20 to-sky-400/10 blur-2xl" aria-hidden="true"></div>
+      <Code block={data.create} flat={true} />
+      <div class="mt-4">
+        <Code block={data.component} flat={true} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+  <div class="max-w-2xl">
+    <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">{t("home.whyTitle")}</h2>
+    <p class="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("home.whyLead")}</p>
+  </div>
+  <div class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-white/10 dark:bg-white/10">
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 transition group-hover:scale-105 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f1t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f1d")}</p>
+    </div>
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-violet-50 text-violet-600 ring-1 ring-violet-100 transition group-hover:scale-105 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 21H3v-5M21 3l-7 7M3 21l7-7"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f2t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f2d")}</p>
+    </div>
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100 transition group-hover:scale-105 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f3t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f3d")}</p>
+    </div>
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100 transition group-hover:scale-105 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f4t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f4d")}</p>
+    </div>
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100 transition group-hover:scale-105 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8l9 5 9-5Z"></path><path d="m3 13 9 5 9-5"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f5t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f5d")}</p>
+    </div>
+    <div class="group bg-white p-8 transition hover:bg-zinc-50 dark:bg-zinc-950 dark:hover:bg-zinc-900/60">
+      <div class="grid size-11 place-items-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 transition group-hover:scale-105 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-400/20">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg>
+      </div>
+      <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white">{t("home.f6t")}</h3>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.f6d")}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Syntax -->
+<section class="border-y border-zinc-200/70 bg-zinc-50/60 dark:border-white/10 dark:bg-white/[0.02]">
+  <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">{t("home.codeTitle")}</h2>
+      <p class="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("home.codeLead")}</p>
+      <ul class="mt-8 space-y-3 text-zinc-700 dark:text-zinc-300">
+        <li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand-500 text-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></span>{t("home.codeP1")}</li>
+        <li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand-500 text-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></span>{t("home.codeP2")}</li>
+        <li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand-500 text-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></span>{t("home.codeP3")}</li>
+      </ul>
+      <a href={href("/docs/components")} class="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 transition hover:gap-3 dark:text-brand-300">{t("home.codeMore")} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="relative">
+      <div class="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-tr from-violet-500/15 to-sky-400/15 blur-2xl" aria-hidden="true"></div>
+      <div class="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+        <div class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-zinc-900">
+          <p class="font-mono text-xs text-zinc-400">Counter.wf</p>
+          <p class="mt-3 text-sm font-medium text-zinc-900 dark:text-white">$state · onclick</p>
+        </div>
+        <div class="flex items-center justify-center text-brand-500"><svg class="size-6 rotate-90 sm:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+        <div class="space-y-3">
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-400/25 dark:bg-amber-500/10">
+            <p class="font-mono text-xs text-amber-700 dark:text-amber-300">dynamic JS</p>
+            <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{t("home.engDynamic")}</p>
+          </div>
+          <div class="rounded-2xl border border-brand-200 bg-brand-50 p-4 dark:border-brand-400/25 dark:bg-brand-500/10">
+            <p class="font-mono text-xs text-brand-600 dark:text-brand-300">static JS</p>
+            <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{t("home.engStatic")}</p>
+          </div>
+          <div class="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-400/25 dark:bg-sky-500/10">
+            <p class="font-mono text-xs text-sky-600 dark:text-sky-300">WASM</p>
+            <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{t("home.engWasm")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Grow -->
+<section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-2xl text-center">
+    <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">{t("home.growTitle")}</h2>
+    <p class="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("home.growLead")}</p>
+  </div>
+  <div class="relative mt-16">
+    <div class="absolute top-6 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-brand-300 via-violet-300 to-sky-300 md:block dark:from-brand-500/50 dark:via-violet-500/50 dark:to-sky-500/50" aria-hidden="true"></div>
+    <ol class="relative grid gap-6 md:grid-cols-4">
+      <li class="relative text-center">
+        <span class="relative mx-auto grid size-12 place-items-center rounded-full border border-brand-200 bg-white font-mono text-sm font-semibold text-brand-600 shadow-sm dark:border-brand-400/30 dark:bg-zinc-950 dark:text-brand-300">01</span>
+        <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white"><a href={href("/docs/setup")} class="transition hover:text-brand-600 dark:hover:text-brand-300">{t("home.g1t")}</a></h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.g1d")}</p>
+      </li>
+      <li class="relative text-center">
+        <span class="relative mx-auto grid size-12 place-items-center rounded-full border border-violet-200 bg-white font-mono text-sm font-semibold text-violet-600 shadow-sm dark:border-violet-400/30 dark:bg-zinc-950 dark:text-violet-300">02</span>
+        <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white"><a href={href("/docs/spa-router")} class="transition hover:text-brand-600 dark:hover:text-brand-300">{t("home.g2t")}</a></h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.g2d")}</p>
+      </li>
+      <li class="relative text-center">
+        <span class="relative mx-auto grid size-12 place-items-center rounded-full border border-indigo-200 bg-white font-mono text-sm font-semibold text-indigo-600 shadow-sm dark:border-indigo-400/30 dark:bg-zinc-950 dark:text-indigo-300">03</span>
+        <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white"><a href={href("/docs/server-rendering")} class="transition hover:text-brand-600 dark:hover:text-brand-300">{t("home.g3t")}</a></h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.g3d")}</p>
+      </li>
+      <li class="relative text-center">
+        <span class="relative mx-auto grid size-12 place-items-center rounded-full border border-sky-200 bg-white font-mono text-sm font-semibold text-sky-600 shadow-sm dark:border-sky-400/30 dark:bg-zinc-950 dark:text-sky-300">04</span>
+        <h3 class="mt-5 font-semibold text-zinc-950 dark:text-white"><a href={href("/docs/kit")} class="transition hover:text-brand-600 dark:hover:text-brand-300">{t("home.g4t")}</a></h3>
+        <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.g4d")}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Performance (from the README) -->
+{#if data.performance.length}
+  <section class="border-y border-zinc-200/70 bg-zinc-50/60 dark:border-white/10 dark:bg-white/[0.02]">
+    <div class="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">{t("home.perfTitle")}</h2>
+        <p class="mt-4 text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("home.perfLead")}</p>
+      </div>
+      <div class="mt-8 text-[15px]">
+        <Doc blocks={data.performance} />
+      </div>
+    </div>
+  </section>
+{/if}
+
+<!-- Tools -->
+<section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-white">{t("home.toolsTitle")}</h2>
+  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <a href={href("/docs/editor-support")} class="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/40">
+      <p class="font-semibold text-zinc-950 dark:text-white">{t("home.t1t")}</p>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.t1d")}</p>
+      <span class="mt-4 inline-block text-sm text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true">→</span>
+    </a>
+    <a href={href("/docs/dev-server")} class="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/40">
+      <p class="font-semibold text-zinc-950 dark:text-white">{t("home.t2t")}</p>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.t2d")}</p>
+      <span class="mt-4 inline-block text-sm text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true">→</span>
+    </a>
+    <a href={href("/docs/ai")} class="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/40">
+      <p class="font-semibold text-zinc-950 dark:text-white">{t("home.t3t")}</p>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.t3d")}</p>
+      <span class="mt-4 inline-block text-sm text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true">→</span>
+    </a>
+    <a href={href("/docs/migration")} class="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 dark:border-white/10 dark:hover:border-brand-400/40">
+      <p class="font-semibold text-zinc-950 dark:text-white">{t("home.t4t")}</p>
+      <p class="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{t("home.t4d")}</p>
+      <span class="mt-4 inline-block text-sm text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="px-4 pb-24 sm:px-6 lg:px-8">
+  <div class="relative isolate mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-zinc-950 px-6 py-16 text-center shadow-2xl sm:px-16 dark:bg-zinc-900 dark:ring-1 dark:ring-white/10">
+    <div class="absolute -top-24 left-1/2 -z-10 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-brand-600/50 via-violet-600/40 to-sky-500/40 blur-3xl" aria-hidden="true"></div>
+    <div class="mx-auto w-fit animate-float"><Logo size={48} /></div>
+    <h2 class="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{t("home.ctaTitle")}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-zinc-300">{t("home.ctaLead")}</p>
+    <div class="mx-auto mt-10 max-w-lg text-left">
+      <Code block={data.create} flat={true} />
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <a href={href("/docs/quick-start")} class="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100">{t("home.ctaKit")} <span aria-hidden="true">→</span></a>
+      <a href={href("/docs/setup")} class="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-white/40">{t("home.ctaEmbed")}</a>
+    </div>
+  </div>
+</section>

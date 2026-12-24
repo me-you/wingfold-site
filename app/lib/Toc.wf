@@ -1,0 +1,24 @@
+<script lang="ts">
+  import type { TocEntry } from "./md.ts"
+  import { t } from "../$i18n.ts"
+  let { toc }: { toc: TocEntry[] } = $props()
+</script>
+
+<div class="py-8 text-sm">
+  {#if toc.length}
+    <p class="mb-3 text-xs font-semibold tracking-wider text-zinc-900 uppercase dark:text-white">{t("docs.onThisPage")}</p>
+    <ul class="space-y-1 border-l border-zinc-200 dark:border-white/10" data-toc>
+      {#each toc as e (e.k)}
+        <li>
+          <a href="#{e.id}" data-id={e.id} class="toc-link relative -ml-px block py-1 text-zinc-500 transition before:absolute before:inset-y-1 before:left-0 before:w-px hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white {e.d === 3 ? 'pl-7' : 'pl-4'}">{e.text}</a>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+  <div class="mt-8 space-y-2 border-t border-zinc-200 pt-6 dark:border-white/10">
+    <a href="#top" class="flex items-center gap-2 text-zinc-500 transition hover:text-brand-600 dark:text-zinc-400 dark:hover:text-brand-300">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+      {t("docs.top")}
+    </a>
+  </div>
+</div>

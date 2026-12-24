@@ -1,0 +1,17 @@
+<script lang="ts">
+  let people = $state([
+    { id: 1, name: "Ada", role: "Engineer" },
+    { id: 2, name: "Grace", role: "Admiral" },
+  ])
+</script>
+
+{#each people as p (p.id)}
+  <div class="card">
+    <strong>{p.name}</strong>
+    <span>{p.role}</span>
+  </div>
+{/each}
+
+<style>
+  .card { display: flex; gap: 8px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 10px; margin: 6px 0 }
+</style>

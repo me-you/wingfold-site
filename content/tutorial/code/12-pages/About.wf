@@ -1,0 +1,6 @@
+<script lang="ts">
+  let likes = $state(0)
+</script>
+
+<h2>About</h2>
+<button onclick={() => likes++}>Likes: {likes}</button>

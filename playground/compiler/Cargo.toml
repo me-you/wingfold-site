@@ -1,0 +1,30 @@
+# The Wingfold compiler for the browser (the Playground and the Tutorial).
+# Built by `bun scripts/playground.ts` into app/static/playground/compiler.wasm.
+# `bun run upgrade:wingfold` keeps the crates at the version of @wingfold/cli.
+
+[package]
+name = "wingfold_playground"
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+wingfold_js = "0.1"
+wingfold_ir = "0.1"
+wingfold_syntax = "0.1"
+wingfold_types = "0.1"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

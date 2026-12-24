@@ -1,0 +1,33 @@
+<script lang="ts">
+  import { href, t } from "../../$i18n.ts"
+  import type { TutorialIndex } from "./+page.ts"
+  let { data }: { data: TutorialIndex } = $props()
+</script>
+
+<section class="relative isolate overflow-hidden border-b border-zinc-200/70 dark:border-white/10">
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="absolute top-[-10rem] left-1/2 -z-10 h-[28rem] w-[60rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand-400/25 via-violet-400/20 to-sky-300/25 blur-3xl dark:from-brand-600/25 dark:via-violet-600/15 dark:to-sky-500/15" aria-hidden="true"></div>
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <h1 class="text-4xl font-bold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">{t("tutorial.title")}</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">{t("tutorial.lead")}</p>
+    <a href={href("/tutorial/" + data.first)} class="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-zinc-950 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200">{t("tutorial.start")} <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<div class="mx-auto grid max-w-7xl gap-6 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+  {#each data.chapters as c (c.name)}
+    <section class="rounded-2xl border border-zinc-200 p-6 dark:border-white/10">
+      <h2 class="font-semibold text-zinc-950 dark:text-white">{c.name}</h2>
+      <ol class="mt-4 space-y-1">
+        {#each c.steps as s (s.slug)}
+          <li>
+            <a href={href("/tutorial/" + s.slug)} class="group flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-zinc-600 transition hover:bg-zinc-50 hover:text-brand-600 dark:text-zinc-400 dark:hover:bg-white/5 dark:hover:text-brand-300">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full border border-zinc-200 font-mono text-[11px] text-zinc-500 group-hover:border-brand-300 dark:border-white/10">{s.n}</span>
+              {s.title}
+            </a>
+          </li>
+        {/each}
+      </ol>
+    </section>
+  {/each}
+</div>

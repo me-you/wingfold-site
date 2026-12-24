@@ -1,0 +1,12 @@
+<script lang="ts">
+  let name = $state("")
+  let agree = $state(false)
+</script>
+
+<input bind:value={name} placeholder="Your name" />
+<label><input type="checkbox" bind:checked={agree} /> I agree</label>
+
+<p>Hello, {name || "stranger"}!</p>
+{#if agree}
+  <p>Thanks, {name || "stranger"}.</p>
+{/if}

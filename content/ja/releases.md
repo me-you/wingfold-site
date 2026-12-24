@@ -1,0 +1,31 @@
+---
+description: Wingfold の版ごとの変更と、これからの予定です。
+---
+
+## 0.1.1
+
+- **`wingfold check --types`** が Kit のアプリの生成ファイル（`$api.ts`・`$env.ts`・`$env.server.ts`・`$i18n.ts`）を書くので、作った直後や clone した直後のアプリも、ビルドせずに型チェックできます。公開の環境変数に値がなくても通ります
+- `wingfold check --types` をアプリの中のフォルダ（`app/routes` など）からも実行できます
+- WebSocket（`+socket.ts`）のあるアプリの `$api.ts` が、TypeScript 7 でも型エラーになりません
+- `app/wf.json` と `app/i18n/*.json` の誤りを、`wingfold check --types` がエラー（[KIT](/docs/errors#kit)）として表示します
+- Rust のサーバーで `$api.ts` や `$types` がないときは、`cargo build` を 1 度実行するように案内します
+
+## 0.1.0（プレビュー版）
+
+最初の公開版です。API は 1.0 までに変わることがあります。
+
+- **コンポーネント**：`.wf`（`$state`・`$derived`・`$effect`・`$props`・`{#if}`・`{#each}`・`{#await}`・`{#snippet}`）、スコープ付きの CSS、`.wf.ts` の共有の状態
+- **コンパイラ**：仮想 DOM なし。コンポーネントごとに静的 JS・WebAssembly・動的 JS から選び、理由を表示
+- **Web Worker**：`$derived.heavy`（派生値を Worker で計算）と `<script worker>`（コンポーネントの WASM の部分を Worker で動かす）
+- **4 つの使い方**：コンポーネントとして組み込む、SPA（`@wingfold/runtime/spa`）、自分のサーバーで SSR（`wingfold build --ssr`）、フルスタックの Kit
+- **Kit**：ファイルでルート、サーバーの `load`、API、フォーム送信、検証、セッション、多言語、WebSocket、事前レンダリング、ページのキャッシュ、CSS と画像の最適化、Bun・Node.js・Deno・Cloudflare Workers・Vercel・Netlify
+- **Rust のサーバー**：`load`・API・サーバーレンダリングを Rust で（コンポーネントの HTML は TypeScript 版と同じ。表のコンポーネント・日付の書式化も）。画面は TypeScript の Kit、API だけ Rust、の組み合わせも（`"proxy"`）
+- **道具**：型チェック（`wingfold check --types`）、言語サーバーと VS Code 拡張、`wingfold fmt`、`wingfold convert`（Vue・React から）、デバッグパネルとブラウザの拡張機能（`--dev`・`kit dev`）
+- **雛形**：`wingfold create`（データベースなし、または SQLite・PostgreSQL・MySQL × Drizzle・Prisma。Rust 版は SQLx）
+- **AI 向け**：`llms.txt`・`llms-full.txt`・エージェント用のスキル
+
+全体は[機能一覧](/docs/features)を参照。
+
+## これからの予定
+
+いま決まっている予定はありません。今の制限は [JS 出力](/docs/js-output)・[WASM 出力](/docs/wasm-output)・[現在の制限](/docs/limitations)の各ページにあります。

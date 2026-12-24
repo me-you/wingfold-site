@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.wf/
+.wingfold/
+# generated
+app/app.css
+app/lib/content.server.ts
+app/static/search/
+app/$*.ts
+app/static/playground/compiler.wasm*
+app/static/playground/runtime.js
+playground/compiler/target/
+app/static/playground/editor.js
+app/static/playground/ts-worker.js*
+app/static/playground/ts-libs.json*
+app/static/playground/editor.js.*
+.wrangler/
+playground/.runtime-entry.ts
+.DS_Store
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.log
+.claude/

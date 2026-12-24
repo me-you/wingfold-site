@@ -1,0 +1,151 @@
+/* ---------- Playground and Tutorial (classes made by /playground/app.js) ---------- */
+
+/* editor | handle | output; stacked on small screens */
+.pg-split {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .pg-split:not(.pg-split-tutorial) {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, var(--pg-split, 50%)) 6px minmax(0, 1fr);
+  }
+}
+@media (min-width: 1536px) {
+  .pg-split-tutorial {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, var(--pg-split, 50%)) 6px minmax(0, 1fr);
+  }
+}
+.pg-resizer {
+  @apply hidden cursor-col-resize bg-zinc-200 transition-colors hover:bg-brand-400 active:bg-brand-500 dark:bg-white/10;
+  touch-action: none;
+}
+@media (min-width: 1024px) {
+  .pg-split:not(.pg-split-tutorial) > .pg-resizer {
+    display: block;
+  }
+}
+@media (min-width: 1536px) {
+  .pg-split-tutorial > .pg-resizer {
+    display: block;
+  }
+}
+@media (max-width: 1023.98px) {
+  .pg-split > div:first-child {
+    @apply border-b border-zinc-200 dark:border-white/10;
+  }
+}
+
+/* file tabs */
+.pg-files {
+  @apply flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-white/5 bg-[#010409] text-xs;
+}
+.pg-file {
+  @apply flex items-center border-r border-white/5 text-zinc-500;
+}
+.pg-file[data-active] {
+  @apply bg-[#0d1117] text-zinc-100 shadow-[inset_0_2px_0_var(--color-brand-400)];
+}
+.pg-file[data-error] .pg-file-name {
+  @apply text-rose-400 underline decoration-wavy decoration-rose-400/60 underline-offset-4;
+}
+.pg-file-name {
+  @apply h-full px-3 font-mono whitespace-nowrap transition hover:text-zinc-100;
+}
+.pg-file-close {
+  @apply mr-1.5 grid size-5 place-items-center rounded text-base leading-none text-zinc-600 transition hover:bg-white/10 hover:text-zinc-200;
+}
+.pg-file-add {
+  @apply px-3 text-base text-zinc-500 transition hover:text-zinc-100;
+}
+
+/* output tabs */
+.pg-tab {
+  @apply relative h-10 shrink-0 px-3 text-sm text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white;
+}
+.pg-tab[data-active] {
+  @apply font-medium text-zinc-900 dark:text-white;
+}
+.pg-tab[data-active]::after {
+  content: "";
+  @apply absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-brand-500;
+}
+.pg-count:not(:empty) {
+  @apply ml-1 rounded-full bg-zinc-200 px-1.5 py-px text-[11px] text-zinc-700 dark:bg-white/10 dark:text-zinc-200;
+}
+.pg-count[data-kind="error"] {
+  @apply bg-rose-500 text-white;
+}
+.pg-count[data-kind="warning"] {
+  @apply bg-amber-400 text-amber-950;
+}
+.pg-status[data-kind="error"] {
+  @apply text-rose-600 dark:text-rose-400;
+}
+.pg-status[data-kind="ok"] {
+  @apply text-emerald-600 dark:text-emerald-400;
+}
+
+/* read-only outputs */
+.pg-out {
+  @apply m-0 min-h-0 flex-1 overflow-auto bg-[#0d1117] p-4 font-mono text-[12.5px] leading-relaxed text-[#e6edf3];
+}
+.pg-t-comment {
+  @apply text-[#8b949e] italic;
+}
+.pg-t-string {
+  @apply text-[#a5d6ff];
+}
+.pg-t-rune {
+  @apply text-[#d2a8ff];
+}
+.pg-t-number {
+  @apply text-[#79c0ff];
+}
+.pg-t-keyword {
+  @apply text-[#ff7b72];
+}
+
+/* preview and console */
+.pg-frame {
+  @apply absolute inset-0 size-full border-0 bg-transparent;
+}
+.pg-log {
+  @apply border-b border-zinc-100 py-1 whitespace-pre-wrap text-zinc-700 dark:border-white/5 dark:text-zinc-300;
+}
+.pg-log-warn {
+  @apply text-amber-600 dark:text-amber-400;
+}
+.pg-log-error {
+  @apply text-rose-600 dark:text-rose-400;
+}
+
+/* problems */
+.pg-empty {
+  @apply py-8 text-center text-sm text-zinc-400;
+}
+.pg-problem {
+  @apply flex w-full cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-3 text-left text-sm transition hover:border-zinc-300 dark:border-white/10 dark:hover:border-white/20;
+}
+.pg-problem-error {
+  @apply border-l-4 border-l-rose-500;
+}
+.pg-problem-warning {
+  @apply border-l-4 border-l-amber-400;
+}
+.pg-problem-note {
+  @apply border-l-4 border-l-sky-400;
+}
+.pg-problem-head {
+  @apply font-mono text-xs text-zinc-400;
+}
+.pg-problem-head a {
+  @apply font-semibold text-brand-600 hover:underline dark:text-brand-300;
+}
+.pg-problem-msg {
+  @apply text-zinc-800 dark:text-zinc-200;
+}
+.pg-problem-help {
+  @apply text-xs text-zinc-500 dark:text-zinc-400;
+}

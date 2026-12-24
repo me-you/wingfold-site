@@ -1,0 +1,9 @@
+<script lang="ts">
+  import Playground from "../../lib/Playground.wf"
+  import type { PlaygroundData } from "./+page.ts"
+  let { data }: { data: PlaygroundData } = $props()
+</script>
+
+<div class="h-[calc(100dvh-4rem)] min-h-[52rem] lg:min-h-[36rem] p-3 sm:p-4">
+  <Playground mode="playground" code={data.code} examples={data.examples} />
+</div>

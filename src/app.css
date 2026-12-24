@@ -1,0 +1,185 @@
+/*
+ * Tailwind input. `bun run css` writes app/app.css, which `wingfold kit build`
+ * then splits per page, prunes and inlines.
+ */
+@import "tailwindcss";
+@import "./playground.css";
+
+@source "../app/routes";
+@source "../app/lib/*.wf";
+@source "../app/static/init.js";
+@source "../app/static/playground/app.js";
+@source not "../app/lib/content.server.ts";
+
+/* Dark mode follows <html data-theme="dark"> (set by /init.js before the page paints). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Wingfold violet → sky */
+  --color-brand-50: oklch(97.2% 0.016 285);
+  --color-brand-100: oklch(94.3% 0.032 285);
+  --color-brand-200: oklch(89.4% 0.06 285);
+  --color-brand-300: oklch(81.1% 0.105 285);
+  --color-brand-400: oklch(71.4% 0.16 285);
+  --color-brand-500: oklch(62.3% 0.204 283);
+  --color-brand-600: oklch(55.6% 0.222 281);
+  --color-brand-700: oklch(49% 0.21 280);
+  --color-brand-800: oklch(41.8% 0.175 280);
+  --color-brand-900: oklch(36.4% 0.138 280);
+  --color-sky-wing: oklch(78% 0.13 220);
+
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0);
+    }
+    50% {
+      transform: translateY(-14px) rotate(2deg);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white text-zinc-700 antialiased dark:bg-zinc-950 dark:text-zinc-300;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-brand-500/25 text-inherit;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/* ---------- Tabs (package manager / runtime) ----------
+ * Panels and tab buttons carry data-tab + data-value; <html> carries the choice
+ * (data-pm / data-rt, set by /init.js). Without JS the first tab shows. */
+
+.tab-panel[data-tab] {
+  display: none;
+}
+html:not([data-pm]) .tab-panel[data-tab="pm"][data-value="npm"],
+html[data-pm="npm"] .tab-panel[data-tab="pm"][data-value="npm"],
+html[data-pm="pnpm"] .tab-panel[data-tab="pm"][data-value="pnpm"],
+html[data-pm="yarn"] .tab-panel[data-tab="pm"][data-value="yarn"],
+html[data-pm="bun"] .tab-panel[data-tab="pm"][data-value="bun"],
+html:not([data-rt]) .tab-panel[data-tab="rt"][data-value="bun"],
+html[data-rt="bun"] .tab-panel[data-tab="rt"][data-value="bun"],
+html[data-rt="node"] .tab-panel[data-tab="rt"][data-value="node"],
+html[data-rt="deno"] .tab-panel[data-tab="rt"][data-value="deno"],
+html[data-rt="workers"] .tab-panel[data-tab="rt"][data-value="workers"] {
+  display: block;
+}
+
+html:not([data-pm]) .tab-btn[data-set="pm"][data-value="npm"],
+html[data-pm="npm"] .tab-btn[data-set="pm"][data-value="npm"],
+html[data-pm="pnpm"] .tab-btn[data-set="pm"][data-value="pnpm"],
+html[data-pm="yarn"] .tab-btn[data-set="pm"][data-value="yarn"],
+html[data-pm="bun"] .tab-btn[data-set="pm"][data-value="bun"],
+html:not([data-rt]) .tab-btn[data-set="rt"][data-value="bun"],
+html[data-rt="bun"] .tab-btn[data-set="rt"][data-value="bun"],
+html[data-rt="node"] .tab-btn[data-set="rt"][data-value="node"],
+html[data-rt="deno"] .tab-btn[data-set="rt"][data-value="deno"],
+html[data-rt="workers"] .tab-btn[data-set="rt"][data-value="workers"] {
+  @apply bg-white/10 text-white shadow-[inset_0_-2px_0_var(--color-brand-400)];
+}
+
+/* ---------- Theme toggle icon ---------- */
+
+.icon-sun {
+  display: none;
+}
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* ---------- Mobile sidebar (html[data-nav="open"]) ---------- */
+
+@media (max-width: 1023.98px) {
+  html[data-nav="open"] {
+    overflow: hidden;
+  }
+  /* Pages without the docs sidebar: the site's links under the header. */
+  html[data-nav="open"]:not(:has(.docs-sidebar)) .site-menu {
+    @apply fixed inset-x-0 top-16 bottom-0 z-30 block overflow-y-auto bg-white px-4 py-4 dark:bg-zinc-950;
+  }
+  html[data-nav="open"] .docs-sidebar {
+    @apply fixed inset-x-0 top-16 bottom-0 z-30 block w-auto overflow-y-auto bg-white px-6 pb-10 dark:bg-zinc-950;
+  }
+}
+
+/* ---------- On this page: current heading (set by /init.js) ---------- */
+
+.toc-link[data-current] {
+  @apply text-brand-600 dark:text-brand-300;
+}
+.toc-link[data-current]::before {
+  @apply bg-brand-500;
+}
+
+/* ---------- Search dialog (built by /init.js) ---------- */
+
+.search-dialog {
+  @apply fixed inset-0 z-50 hidden items-start justify-center bg-zinc-950/40 p-4 pt-[12vh] backdrop-blur-sm;
+}
+html[data-search="open"] .search-dialog {
+  display: flex;
+}
+.search-panel {
+  @apply w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl shadow-zinc-950/20 dark:border-white/10 dark:bg-zinc-900;
+}
+.search-input {
+  @apply w-full bg-transparent px-5 py-4 text-base text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-white;
+}
+.search-results {
+  @apply max-h-[60vh] overflow-y-auto border-t border-zinc-100 p-2 dark:border-white/5;
+}
+.search-item {
+  @apply flex flex-col gap-0.5 rounded-xl px-3 py-2.5 text-sm text-zinc-700 dark:text-zinc-300;
+}
+.search-item[data-active] {
+  @apply bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200;
+}
+.search-item small {
+  @apply text-xs text-zinc-400;
+}
+.search-empty {
+  @apply px-3 py-8 text-center text-sm text-zinc-400;
+}
+
+/* ---------- Background decoration ---------- */
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(113 113 122 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(113 113 122 / 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+.text-gradient {
+  @apply bg-gradient-to-r from-brand-500 via-violet-500 to-sky-wing bg-clip-text text-transparent;
+}
