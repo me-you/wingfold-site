@@ -65,6 +65,9 @@ The markup of a `.wf` file is HTML with TypeScript expressions in `{…}`. This 
 - Pass a function to an attribute named `on` + the event name, all lowercase: `onclick`, `oninput`, `onchange`, `onkeydown`, `onsubmit`, …
 - The function receives the event, typed with the DOM type when type checking (`PointerEvent` for `onclick`, `KeyboardEvent` for `onkeydown`)
 - Call `preventDefault()` and the like inside the function: `onsubmit={(e) => { e.preventDefault(); save() }}`
+- Events that do not bubble, such as `onclose`, `onload` and `onscroll`, and custom events are written the same way
+- `event.currentTarget` is the element the handler is written on
+- `onload` and `onerror` of a server-rendered image are not called if it finished loading before the page started. Check `img.complete` in an `$effect` (with `bind:this`)
 - Svelte's `on:click` is not available (WF502). To let a parent know about something, pass a function as a prop (`onpick={…}`)
 
 ## Class toggles

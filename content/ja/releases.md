@@ -2,6 +2,22 @@
 description: Wingfold の版ごとの変更と、これからの予定です。
 ---
 
+## 0.2.0
+
+- **[コマンドと定期実行](/docs/commands)**：`app/commands` に書いた処理を、サーバーを通さずに動かせます。引数は型付きで確かめ、`schedule` を書けば決まった時刻に動きます。自分のサーバーと Cloudflare Workers に対応し、Vercel と Netlify は実験的です（実際のデプロイではまだ試していません）。Rust のサーバーでも使えます
+- `wingfold kit run` から、Cloudflare Workers のバインディング（KV・D1 など）を手元のデータで使えます（プロジェクトに Wrangler があるとき）
+
+**更新するときの注意**：`app/commands` はコマンド専用のフォルダになりました。ほかの用途のファイルがあるとビルドエラーになるので、別の場所に移すか、名前を `_` で始めてください（このフォルダの中身はサーバー専用です）。
+
+## 0.1.2
+
+- バブルしないイベント（`onclose`・`oncancel`・`onload`・`onerror`・`onfocus`・`onblur`・`onscroll`、独自のイベントなど）のハンドラが呼ばれない不具合を直しました
+- ハンドラの `event.currentTarget` が、`document` ではなくハンドラを書いた要素になりました
+- `engine="wasm"` のコンポーネントで、`{#if}` や `{#each}` が置いたカスタム要素の、置かれた時点のイベントが届くようになりました
+- デバッグパネルと DevTools 拡張に、コンポーネントごとの[エンジンと選ばれた理由](/docs/dev-server)が出ます。WebAssembly・静的 JS のコンポーネントの更新回数も数えます
+- 配列が小さく WebAssembly の効果がないコンポーネントを、[開発中に知らせます](/docs/choosing-output)
+- VS Code 拡張が、比較やアロー関数の `>` を対応のない括弧として色付けしなくなりました
+
 ## 0.1.1
 
 - **`wingfold check --types`** が Kit のアプリの生成ファイル（`$api.ts`・`$env.ts`・`$env.server.ts`・`$i18n.ts`）を書くので、作った直後や clone した直後のアプリも、ビルドせずに型チェックできます。公開の環境変数に値がなくても通ります

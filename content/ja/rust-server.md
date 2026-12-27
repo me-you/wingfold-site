@@ -80,6 +80,7 @@ pub fn title(data: &Data) -> String { format!("{} さん", data.name) }
 - **型付きの環境変数**：`app/wf.json` の `"env"`（TypeScript 版と同じ書き方）から `Env` 構造体を作り、起動時に確かめる（`crate::env().NAME`。合わない値があると理由を出して止まる）。`public` の値はビルド時に決まり、ブラウザの `app/$env.ts` と同じ
 - **エラーとリダイレクト**：`Err(error(404, "…"))`・`Err(redirect(303, "/"))`。`?` で返せる。ほかのエラーは 500（中身はサーバーのログにだけ出る）。エラーページ（`+error.wf`）はレイアウトの中に出る
 - **Cookie・ヘッダー**：`ctx.cookies().get / set / delete`（HttpOnly・SameSite=Lax・localhost 以外は Secure が既定）、`ctx.set_header`
+- **コマンドと定期実行**：`app/commands/cleanup.rs` に書き、`my-app run cleanup` で動かす。定期実行は `my-app cron`（[コマンドと定期実行](/docs/commands)）
 - **そのほか**：レイアウト（`+layout.rs` の `load`・`title`・`meta`）、`<head>` の `meta()`・`links()`・`scripts()`・`jsonld()`（`json!({ … })` を返す）、ページ移動のデータ要求（`x-wf-data`）、ハッシュ付きのクライアントのファイル（1 年キャッシュ、brotli・gzip）、`app/static`、別サイトからのフォーム送信の拒否（CSRF）
 
 コンポーネントの描画：コンポーネントの `<script>` は TypeScript のまま、サーバーで要る部分（props・`$state` の最初の値・`$derived`・テンプレートとそこから呼ぶ関数）だけをコンパイル時に Rust にする（`crates/wingfold_rs`）。対応している書き方では TypeScript のサーバーと同じ HTML を出す（`e2e/rs-ssr.test.mjs` が 31 例で 1 バイトずつ比べて確かめている）。数の書き方も JS と同じ（`1e21`・`-0`・`toFixed` など）。`$context`、`{#each}`・`{:then}` の分割代入、要素やコンポーネントへの `{...obj}`、`Date`（`toLocaleDateString("ja-JP")` などの書式化を含む。書式が JS と同じになるのは ja・en-US・en-GB・de・fr・es・it・pt-BR・ko・zh-CN・zh-TW）、`localeCompare`、表のコンポーネント（`@wingfold/runtime/table`）も写せる。Rust にできない書き方（`Promise`・配列の `[...a]`・`toLocaleDateString` の書式オプション・`.wf.ts` から import した型など）はビルドで止まり（WF601）、理由と書き換え方を出す。`wingfold rs <file.wf>` で、コンポーネントがどんな Rust になるかを見られる。`Record<string, T>`（`HashMap`）と、条件の中の `a && b` も写せる。

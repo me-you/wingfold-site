@@ -46,6 +46,7 @@ Pages opened with `wingfold kit dev` get a button with the Wingfold logo at the 
   - The tree shows the elements and text each component renders too (`<main>` → `<+page>` → `<h1>Users</h1>`). Elements that hold components start open; the others open with ▸. "DOM" off shows the components alone
   - Hovering a row outlines that component or element on the page. Press "Pick on page", then click anything: the element itself is picked, the tree opens down to it, and the detail shows its attributes, size and text above its component's props and state
   - The panel resizes by dragging its left edge, top edge or top-left corner (double-click: back to the default size); the size is kept. When it is wide, the tree and the detail sit side by side
+  - The label next to a component is the engine it runs on: `JS` (dependencies tracked at run time), `static JS` or `Wasm`. The detail says why, like `auto → Wasm (sorts an array)` ([Choosing the Output](/docs/choosing-output))
   - `×N` next to a component is how many times its view updated
 - **Updates**: every change of a `$state`: which component, which name, which value. With "Flash updates" on, updated components flash on the page (to find places that redraw too often)
 - **Page**: what the server gave the current page (`params`, `data`, `layoutData`, `form`, `error`, `title`, `locale`), and a log of the pages shown (first load, link navigation, back / forward, form submission, reload after a server change) with the time each took

@@ -10,6 +10,7 @@ description: How to deploy to Vercel, Netlify, Leapcell and other hosts.
 | Cloudflare Workers, Deno Deploy | `dist/server/workers.js`, `dist/server/deno.js` | see the table above |
 
 - `--adapter` is `vercel` or `netlify`. Without it, the build's environment variables (`VERCEL=1`, `NETLIFY=true`) decide
+- Work that runs on a schedule is set up differently on each host: [Commands & Schedules](/docs/commands)
 - The Node.js version on Vercel can be changed with `WF_VERCEL_RUNTIME` (e.g. `nodejs24.x`)
 
 ## Cloudflare Workers

@@ -10,6 +10,7 @@ The `wingfold` command comes with `@wingfold/cli`; its short alias `wf` runs the
 wingfold create my-app              # create a new app
 wingfold kit dev app                # development server (rebuilds and reloads on save)
 wingfold kit build app --out dist   # build for production
+wingfold kit run app cleanup        # run a command of app/commands (without a name: the list)
 wingfold check app --types          # Wingfold's diagnostics and TypeScript type checking
 wingfold fmt app                    # re-indent the markup
 ```
@@ -44,6 +45,7 @@ wingfold shadow src/App.wf          # the TypeScript used for type checking (--j
 | `wingfold create <dir>` | `--no-ai` (no files for AI assistants), `--db sqlite\|postgres\|mysql`, `--orm drizzle\|prisma`, `--rust` (a Rust server), `--shuttle`, `--wingfold-path <dir>`, `--wingfold-git <url>`, `--wingfold-version <v>` |
 | `wingfold kit dev <app>` | `--port 3000`, `--runtime node\|bun\|deno`, `--title <text>` |
 | `wingfold kit build <app> --out <dir>` | `--title <text>`, `--no-minify`, `--no-compress`, `--no-hash`, `--adapter vercel\|netlify`, `--runtime node,bun,deno,workers` |
+| `wingfold kit run <app> [<command> …]` | `--runtime node\|bun\|deno` (before the command's name). What follows the name are the command's own arguments. See [Commands & Schedules](/docs/commands) |
 | `wingfold build <files\|dirs…> --out <dir>` | `--runtime <spec>`, `--ssr`, `--auto`, `--static-js`, `--wasm`, `--dynamic-js`, `--wasm-load fetch\|import\|embed`, `--worker-files` (Web Workers from files instead of blobs, for `worker-src 'self'`; see [Web Workers](/docs/workers)), `--wat`, `--dev` (the debug panel and the DevTools extension work) |
 | `wingfold check <files\|dirs…>` | `--explain`, `--perf`, `--json`, `--types`, `--emit-dts` (writes `<Name>.d.wf.ts`), `--tsc <path>`, `--root <dir>` |
 | `wingfold fmt <files\|dirs…>` | `--check` (check only), `--stdin`, `--indent <n>`, `--tabs` |

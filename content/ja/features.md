@@ -72,6 +72,7 @@ description: Wingfold でできることの一覧です。使い方ごとに、�
 | Cookie とヘッダー | `load`・API・フォーム送信から読み書きする | [Cookie とヘッダー](/docs/cookies-headers) |
 | セッションと認証 | `session()` がサインインしたユーザーのデータを Cookie に保存する | [セッションと認証](/docs/sessions) |
 | 環境変数 | `wf.json` に並べると、サーバーとブラウザで型付きで使える | [環境変数](/docs/env) |
+| コマンドと定期実行 | `app/commands` の処理を、手動でも決まった時刻でも動かす。引数は型付きで確かめる。自分のサーバーと Cloudflare Workers で動く（Vercel・Netlify は実験的） | [コマンドと定期実行](/docs/commands) |
 | 多言語対応 | 言語ごとのメッセージと、型付きの `t()`・`href()`・`n()`・`d()` | [多言語対応](/docs/i18n) |
 | WebSocket | `+socket.ts` を置くと、そのパスで受け付ける | [WebSocket](/docs/websocket) |
 | OpenAPI | エンドポイントのスキーマから OpenAPI 3.1 と確認用ページを作る | [OpenAPI](/docs/openapi) |

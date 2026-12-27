@@ -10,6 +10,7 @@ description: Vercel・Netlify・Leapcell などへのデプロイ方法です。
 | Cloudflare Workers・Deno Deploy | `dist/server/workers.js`・`dist/server/deno.js` | 上の表 |
 
 - `--adapter` は `vercel` と `netlify`。指定がなければ、ビルドの環境変数（`VERCEL=1`・`NETLIFY=true`）から決める
+- 決まった時刻に動かす処理は、配置先ごとに準備が違う：[コマンドと定期実行](/docs/commands)
 - Vercel の Node.js の版は `WF_VERCEL_RUNTIME`（例：`nodejs24.x`）で変えられる
 
 ## Cloudflare Workers

@@ -65,6 +65,9 @@ description: マークアップに値を書く方法、属性・イベント・�
 - `on` ＋ イベント名（すべて小文字）の属性に関数を渡します：`onclick`・`oninput`・`onchange`・`onkeydown`・`onsubmit` など
 - 関数はイベントを受け取ります。型チェックでは DOM の型が付きます（`onclick` なら `PointerEvent`、`onkeydown` なら `KeyboardEvent`）
 - `preventDefault()` などは関数の中で呼びます：`onsubmit={(e) => { e.preventDefault(); save() }}`
+- `onclose`・`onload`・`onscroll` のようにバブルしないイベントや、独自のイベントも同じように書けます
+- `event.currentTarget` は、ハンドラを書いた要素です
+- サーバーで描いた画像の `onload`・`onerror` は、ページが動き始める前に読み込みが終わると呼ばれません。`bind:this` で受けた要素の `img.complete` を `$effect` で確かめます
 - Svelte の `on:click` は使えません（WF502）。コンポーネントから外へ知らせるときは、関数を props として渡します（`onpick={…}`）
 
 ## クラスの切り替え

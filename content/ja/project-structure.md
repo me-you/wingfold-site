@@ -22,7 +22,7 @@ my-app/
 ├─ tests/
 │  ├─ app.test.ts          アプリのテスト（npm test。サーバーを立てずに API・ページ・コンポーネントを確かめる）
 │  └─ tsconfig.json
-├─ package.json            dev・build・start・check・test
+├─ package.json            dev・build・start・check・cmd・test
 ├─ tsconfig.json
 ├─ README.md / README.ja.md
 ├─ .gitignore              生成ファイルも除外
@@ -53,8 +53,9 @@ my-app/
 
 | ファイル | 役割 |
 |---|---|
-| `wf.json` | 設定：`env`・`i18n`・`css`・`images`・`csrf`・`openapi`（すべて省略できます） |
+| `wf.json` | 設定：`env`・`i18n`・`css`・`images`・`csrf`・`openapi`・`timezone`（すべて省略できます） |
 | `hooks.ts` | すべてのリクエストの前後に動く処理（`export const handle`） |
+| `commands/<名前>.ts` | 手動か決まった時刻に動かす処理（[コマンドと定期実行](/docs/commands)）。このフォルダはコマンド専用で、ほかのファイルは `_` で始める |
 | `.env` | `wingfold kit dev` で使う環境変数と、ビルド時に埋め込む公開値 |
 | `i18n/<言語>.json` | 言語ごとのメッセージ |
 | `app.css` | アプリのスタイルシート（自分で書いた CSS や Tailwind の出力） |

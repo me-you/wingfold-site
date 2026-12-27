@@ -79,6 +79,7 @@ export const nav: NavGroup[] = [
       { slug: "sessions", en: "Sessions & Auth", ja: "セッションと認証" },
       { slug: "env", en: "Environment Variables", ja: "環境変数" },
       { slug: "database", en: "Databases", ja: "データベース" },
+      { slug: "commands", en: "Commands & Schedules", ja: "コマンドと定期実行" },
       { slug: "i18n", en: "i18n", ja: "多言語対応" },
       { slug: "websocket", en: "WebSocket", ja: "WebSocket" },
       { slug: "errors-redirects", en: "Errors & Redirects", ja: "エラーとリダイレクト" },

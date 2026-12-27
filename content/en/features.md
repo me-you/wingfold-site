@@ -72,6 +72,7 @@ description: Everything Wingfold can do, by way of using it: which features each
 | Cookies and headers | read and written from `load`, APIs and actions | [Cookies & Headers](/docs/cookies-headers) |
 | Sessions and auth | `session()` keeps the signed-in user's data in a cookie | [Sessions & Auth](/docs/sessions) |
 | Environment variables | listed in `wf.json`, typed on the server and in the browser | [Environment Variables](/docs/env) |
+| Commands and schedules | work in `app/commands` runs by hand or at set times, with typed and checked arguments; on your own server and Cloudflare Workers (experimental on Vercel and Netlify) | [Commands & Schedules](/docs/commands) |
 | i18n | messages per language and typed `t()`, `href()`, `n()`, `d()` | [i18n](/docs/i18n) |
 | WebSocket | a `+socket.ts` accepts connections on its path | [WebSocket](/docs/websocket) |
 | OpenAPI | OpenAPI 3.1 and a page to try it, from the endpoints' schemas | [OpenAPI](/docs/openapi) |

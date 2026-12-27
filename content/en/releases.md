@@ -2,6 +2,22 @@
 description: What changed in each version of Wingfold, and what is planned.
 ---
 
+## 0.2.0
+
+- **[Commands and schedules](/docs/commands)**: work written in `app/commands` runs without the server, with typed and checked arguments, and at set times with a `schedule`. For your own server and Cloudflare Workers; experimental on Vercel and Netlify (not tried on real deployments yet). Works with a Rust server too
+- `wingfold kit run` gives commands the bindings of Cloudflare Workers (KV, D1, …) with local data, when the project has Wrangler
+
+**When you update**: `app/commands` is now only for commands. Other files there stop the build with an error: move them, or start their names with `_` (everything in the folder is server-only).
+
+## 0.1.2
+
+- Handlers of events that do not bubble (`onclose`, `oncancel`, `onload`, `onerror`, `onfocus`, `onblur`, `onscroll`, custom events and so on) are called; before, they never were
+- `event.currentTarget` in a handler is the element the handler is written on, not `document`
+- With `engine="wasm"`, an event a custom element sends as an `{#if}` or `{#each}` places it reaches its handler
+- The debug panel and the DevTools extension show [the engine of each component and why](/docs/dev-server), and count the updates of WebAssembly and static JS components
+- In development, you are told when [WebAssembly was picked for an array too small to benefit](/docs/choosing-output)
+- The VS Code extension no longer colors the `>` of comparisons and arrow functions as an unmatched bracket
+
 ## 0.1.1
 
 - **`wingfold check --types`** writes the generated files of a Kit app (`$api.ts`, `$env.ts`, `$env.server.ts`, `$i18n.ts`), so a new or cloned app is type checked without a build. Public environment variables need no values for it

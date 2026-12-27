@@ -107,6 +107,7 @@ More in [Kit Overview](/docs/kit) and [Project Structure](/docs/project-structur
 | `session({ secret, … })` | sessions (`.required()`, `.read(ctx)`) | [Sessions & Auth](/docs/sessions) |
 | `hashPassword()`, `verifyPassword()` | password hashing | [Sessions & Auth](/docs/sessions) |
 | `socket()`, `publish(topic, value)`, `subscribers(topic)` | WebSocket | [WebSocket](/docs/websocket) |
+| `command(shape, fn)` | a command with checked arguments | [Commands & Schedules](/docs/commands) |
 | `invalidate(path?)` | drops cached pages | [Page Caching](/docs/page-caching) |
 
 ## Kit: generated files
@@ -119,8 +120,8 @@ More in [Kit Overview](/docs/kit) and [Project Structure](/docs/project-structur
 
 ## Kit: `@wingfold/kit/test`
 
-`testApp()` returns `get`, `post`, `put`, `patch`, `delete`, `fetch`, `page(path)`, `form(path, fields)`, `ctx()` and `render(src, props)` (draws a component; then `click`, `type`, `fire`, `tick`). More in [Testing](/docs/testing).
+`testApp()` returns `get`, `post`, `put`, `patch`, `delete`, `fetch`, `page(path)`, `form(path, fields)`, `run(name, args)`, `ctx()` and `render(src, props)` (draws a component; then `click`, `type`, `fire`, `tick`). More in [Testing](/docs/testing).
 
 ## Commands
 
-`wingfold build`, `check`, `fmt`, `convert`, `kit dev`, `kit build` and `create`: see [CLI](/docs/cli).
+`wingfold build`, `check`, `fmt`, `convert`, `kit dev`, `kit build`, `kit run` and `create`: see [CLI](/docs/cli).

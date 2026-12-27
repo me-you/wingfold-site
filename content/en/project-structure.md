@@ -22,7 +22,7 @@ my-app/
 ├─ tests/
 │  ├─ app.test.ts          the app's tests (npm test; APIs, pages and components checked without a server)
 │  └─ tsconfig.json
-├─ package.json            dev, build, start, check, test
+├─ package.json            dev, build, start, check, cmd, test
 ├─ tsconfig.json
 ├─ README.md / README.ja.md
 ├─ .gitignore              generated files excluded too
@@ -53,8 +53,9 @@ The folder structure is the URL structure. `routes/users/[id]/+page.wf` is `/use
 
 | File | What it is |
 |---|---|
-| `wf.json` | Settings: `env`, `i18n`, `css`, `images`, `csrf`, `openapi` (all optional) |
+| `wf.json` | Settings: `env`, `i18n`, `css`, `images`, `csrf`, `openapi`, `timezone` (all optional) |
 | `hooks.ts` | Runs before and after every request (`export const handle`) |
+| `commands/<name>.ts` | Work that runs by hand or on a schedule ([Commands & Schedules](/docs/commands)). The folder is only for commands: start the names of other files with `_` |
 | `.env` | Environment variables for `wingfold kit dev` and public values at build time |
 | `i18n/<language>.json` | Messages for each language |
 | `app.css` | The app's stylesheet (your own CSS or Tailwind's output) |

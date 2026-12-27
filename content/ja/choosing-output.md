@@ -47,6 +47,8 @@ description: ビルドのオプションの選び方と、コンパイラが静�
 
 差分で保てる集計（`length`・件数・整数の合計・最大値など）や小さな更新は、下の計測では静的 JS と WASM で同程度の速さなので JS のままにする（`.wasm` を取りに行く 1 往復が要らない）。`wingfold build` はコンポーネントごとに「auto → WASM (sorts an array)」のように選んだ方式と理由を表示する（`wingfold check --explain` の「WASM」は、その値を WASM に**できる**という解析の結果で、実際に選ぶ方式とは別。たとえば Counter は `--explain` ではすべて WASM と出るが、自動選択では動的 JS になる）。サンプルでは、配列を並べ替える Board・Roster・Sorter などが WASM になる。
 
+**開発中の知らせ**：デバッグパネルのあるページ（`wingfold kit dev`、`wingfold build --dev`、`devtools: true` の `@wingfold/vite`）では、並べ替えや配列をたどる処理のために WASM が選ばれたのに、何回か更新したあとも一番大きい配列が 100 件未満のとき、コンソール（コンポーネントごとに 1 回）と、パネルのそのコンポーネントの横（「few items」、詳細に説明）で知らせる。この件数では、WASM で縮むのは 1 回の更新で約 0.02 ms まで。`engine="js"` を指定すると `.wasm` が要らなくなり、`engine="wasm"` を指定すると WASM のまま知らせが出なくなる。
+
 **決めた理由**（計測。jsdom の値は 3〜6 回、Chrome の値は 7 回の中央値）：
 
 | | 静的 JS | WASM |

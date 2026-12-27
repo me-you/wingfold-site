@@ -14,6 +14,7 @@ await app.form("/account?/login", { name: "ada", password: "pw" });  // アク�
 const page = await app.page("/");                  // { status, html（ハイドレーションの印を除く）, title }
 const mod = await app.module("app/routes/+page.ts");   // ビルドしたモジュール：load・actions・GET …
 await mod.load(app.ctx({ path: "/users/1", params: { id: "1" }, cookies: { name: "a" } }));
+await app.run("cleanup", { days: 1 });            // app/commands のコマンド：引数はコマンドラインと同じように確かめる
 const c = await app.render("app/lib/Counter.wf", { start: 1 });  // jsdom の中に描画
 await c.click("button");                           // type・fire・find・findAll・text・html・tick・destroy
 ```

@@ -107,6 +107,7 @@ createRouter({ routes, layout?, notFound?, error?, base?, mode?: "history" | "ha
 | `session({ secret, … })` | セッション（`.required()`・`.read(ctx)`） | [セッションと認証](/docs/sessions) |
 | `hashPassword()`・`verifyPassword()` | パスワードのハッシュ | [セッションと認証](/docs/sessions) |
 | `socket()`・`publish(topic, value)`・`subscribers(topic)` | WebSocket | [WebSocket](/docs/websocket) |
+| `command(shape, fn)` | 引数を確かめるコマンド | [コマンドと定期実行](/docs/commands) |
 | `invalidate(path?)` | ページのキャッシュを消す | [ページのキャッシュ](/docs/page-caching) |
 
 ## Kit：自動で作られるファイル
@@ -119,8 +120,8 @@ createRouter({ routes, layout?, notFound?, error?, base?, mode?: "history" | "ha
 
 ## Kit：`@wingfold/kit/test`
 
-`testApp()` が返すもの：`get`・`post`・`put`・`patch`・`delete`・`fetch`・`page(path)`・`form(path, fields)`・`ctx()`・`render(src, props)`（コンポーネントを描いて `click`・`type`・`fire`・`tick`）。詳しくは[テスト](/docs/testing)。
+`testApp()` が返すもの：`get`・`post`・`put`・`patch`・`delete`・`fetch`・`page(path)`・`form(path, fields)`・`run(name, args)`・`ctx()`・`render(src, props)`（コンポーネントを描いて `click`・`type`・`fire`・`tick`）。詳しくは[テスト](/docs/testing)。
 
 ## コマンド
 
-`wingfold build`・`check`・`fmt`・`convert`・`kit dev`・`kit build`・`create` は [CLI](/docs/cli) を参照。
+`wingfold build`・`check`・`fmt`・`convert`・`kit dev`・`kit build`・`kit run`・`create` は [CLI](/docs/cli) を参照。

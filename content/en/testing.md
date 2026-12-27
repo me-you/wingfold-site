@@ -14,6 +14,7 @@ await app.form("/account?/login", { name: "ada", password: "pw" });  // an actio
 const page = await app.page("/");                  // { status, html (without hydration markers), title }
 const mod = await app.module("app/routes/+page.ts");   // the built module: load, actions, GET, …
 await mod.load(app.ctx({ path: "/users/1", params: { id: "1" }, cookies: { name: "a" } }));
+await app.run("cleanup", { days: 1 });            // a command of app/commands: the arguments are checked as on the command line
 const c = await app.render("app/lib/Counter.wf", { start: 1 });  // rendered inside jsdom
 await c.click("button");                           // type, fire, find, findAll, text, html, tick, destroy
 ```
