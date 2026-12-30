@@ -108,7 +108,7 @@ docker exec app-mysql mysql -uroot -proot -e "CREATE DATABASE app_test"
 TEST_DATABASE_URL=mysql://root:root@localhost:3306/app_test npm test
 ```
 
-Rust の雛形も同じ環境変数で動きます（`TEST_DATABASE_URL=… cargo test`）。アプリの呼び出し方は[テスト](/docs/testing)を参照。
+Rust の雛形も同じ環境変数で動きます（`TEST_DATABASE_URL=… cargo test`）。テストのファイルを並べて動かす方法と、アプリの呼び出し方は[テスト](/docs/testing)を参照。
 
 ## 置き方の決まり
 

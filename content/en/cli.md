@@ -12,10 +12,11 @@ wingfold kit dev app                # development server (rebuilds and reloads o
 wingfold kit build app --out dist   # build for production
 wingfold kit run app cleanup        # run a command of app/commands (without a name: the list)
 wingfold check app --types          # Wingfold's diagnostics and TypeScript type checking
+wingfold test                       # run the tests
 wingfold fmt app                    # re-indent the markup
 ```
 
-## Building components only (no Kit)
+## Building components only
 
 ```sh
 wingfold build src --out dist               # default: the engine is chosen per component
@@ -42,10 +43,11 @@ wingfold shadow src/App.wf          # the TypeScript used for type checking (--j
 
 | Command | Options |
 |---|---|
-| `wingfold create <dir>` | `--no-ai` (no files for AI assistants), `--db sqlite\|postgres\|mysql`, `--orm drizzle\|prisma`, `--rust` (a Rust server), `--shuttle`, `--wingfold-path <dir>`, `--wingfold-git <url>`, `--wingfold-version <v>` |
+| `wingfold create <dir>` | `--no-ai` (no files for AI assistants), `--db sqlite\|postgres\|mysql`, `--orm drizzle\|prisma`, `--ci github` (a workflow that checks and tests the app), `--rust` (a Rust server), `--shuttle`, `--wingfold-path <dir>`, `--wingfold-git <url>`, `--wingfold-version <v>` |
 | `wingfold kit dev <app>` | `--port 3000`, `--runtime node\|bun\|deno`, `--title <text>` |
 | `wingfold kit build <app> --out <dir>` | `--title <text>`, `--no-minify`, `--no-compress`, `--no-hash`, `--adapter vercel\|netlify`, `--runtime node,bun,deno,workers` |
 | `wingfold kit run <app> [<command> …]` | `--runtime node\|bun\|deno` (before the command's name). What follows the name are the command's own arguments. See [Commands & Schedules](/docs/commands) |
+| `wingfold test [<files\|dirs…>]` | `--frontend`, `--backend`, `--name <text\|/regex/>`, `--watch`, `--workers <n>`, `--isolate` (a process for every file), `--reporter <name>`, `--app <dir>` (the folder of the Kit app, `app` by default). See [Testing](/docs/testing) |
 | `wingfold build <files\|dirs…> --out <dir>` | `--runtime <spec>`, `--ssr`, `--auto`, `--static-js`, `--wasm`, `--dynamic-js`, `--wasm-load fetch\|import\|embed`, `--worker-files` (Web Workers from files instead of blobs, for `worker-src 'self'`; see [Web Workers](/docs/workers)), `--wat`, `--dev` (the debug panel and the DevTools extension work) |
 | `wingfold check <files\|dirs…>` | `--explain`, `--perf`, `--json`, `--types`, `--emit-dts` (writes `<Name>.d.wf.ts`), `--tsc <path>`, `--root <dir>` |
 | `wingfold fmt <files\|dirs…>` | `--check` (check only), `--stdin`, `--indent <n>`, `--tabs` |

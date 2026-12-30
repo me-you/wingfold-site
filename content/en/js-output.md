@@ -16,7 +16,7 @@ export default function Counter($$props) {
   function $b0() {
     const $f = $t0(), $n = $.nodes($f);
     const $e0 = $.at($n, [0]);
-    $.event($e0, "click", () => (() => $.update(count, 1)));
+    $.event_doc($e0, "click", () => (() => $.update(count, 1)));
     $.text($.at($n, [0, 2]), () => $.get(count));
     …
   }
@@ -25,6 +25,7 @@ export default function Counter($$props) {
 
 - Reads and writes are rewritten: `count` → `$.get(count)`, `count = v` → `$.set(…)`, `count++` → `$.update(…)`, `list.push(x)` → `$.mutate(list, …)`
 - Static HTML is cloned at once from a `<template>`. Effects are set up only for the places that change (no virtual DOM)
+- `{...obj}` on an element sets attributes, and its functions named `on…` are handlers that follow the object. What is written later on the element wins (`<button {...props} onclick={…}>`)
 - Common events that bubble (`click`, `input`, `keydown`, `pointerdown` and so on) are registered once per type on the document (delegation). All others (`focus`, `load`, `close`, `scroll`, custom events and so on) are registered on the element itself. Either way `event.currentTarget` is the element the handler is written on, and changes are applied synchronously right after the handler
     - A handler registered on the element can run before a delegated one, even one on an element inside it: delegated handlers run when the event reaches the document
     - `load` and `error` of a server-rendered image do not arrive if they happened before hydration. Check `img.complete` in an `$effect` (with `bind:this`)
@@ -34,6 +35,8 @@ export default function Counter($$props) {
 
 ## Current limitations
 
+- A component to show later is kept in a plain object, not in `$state`: `lazy.Card = (await import("./Card.wf")).default; ready = true`, then `{#if ready}<lazy.Card />{/if}`
+- `$state` of a `.wf.ts` module that a `.ts` module exports again is not seen as state by the components that import it from there: export it again from a `.wf.ts` module
 - Dynamic JS tracks dependencies at run time. The static dependencies in the IR are used by static JS and the WASM output
 - Names imported from a `.wf.ts` cannot be told apart per file as signals or plain functions, so this is decided at run time
 - List changes are recognized by their shape: `todos[i].done = …` and `todos[i] = x` (`i` a number or a variable) affect only that row; `todos.splice(…)`, `push`, `sort` and the like tell `{#each}` only about the order, and only rows whose content changed are redrawn. Other in-place changes redraw every row of the list

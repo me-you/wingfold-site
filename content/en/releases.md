@@ -2,6 +2,29 @@
 description: What changed in each version of Wingfold, and what is planned.
 ---
 
+## 0.3.0
+
+- **[`wingfold test`](/docs/testing)** runs the tests of components, pages and APIs with one command. Test files import `.wf` as they are, in a project with or without Kit and with a Rust server. Narrow it down with `--frontend`, `--backend`, `--name` and `--watch`. `npm test` of new apps uses it
+- `render` of `@wingfold/runtime/testing` mounts a component in a test, to click and type. It works in Vitest with `@wingfold/vite` too
+- `wingfold create --ci github` writes a GitHub Actions workflow that checks and tests the app
+- Kit's production build serves [only the parts of the runtime the app uses](/docs/assets). The shared JS of a new app went from 8.9 KB to 7.0 KB with brotli
+- The binary of the `wingfold` command is about a third smaller
+- Exporting from another module (`export { a } from "./b.ts"`) and `import("./Late.wf")` work, and the styles of the components they lead to are served
+- Functions such as `onclick` in `{...props}` on an element are called as handlers
+- Server rendering with `@wingfold/vite` finds the components a component imports
+
+**When you update**
+
+- Keep `@wingfold/runtime` at the same version as the `@wingfold/cli` or `@wingfold/vite` that compiles the components
+- A module of the browser that exports a server-only module again (`*.server.ts` and the like) stops the build
+
+## 0.2.1
+
+- The shapes in an `{#if}`, `{#each}`, `{#await}`, snippet or component inside an `<svg>` are shown. The same for `<math>`
+- `bind:value` and `value` of a `<select>` choose the right option when the options come from `{#each}` and the like, in the server's HTML too
+- `bind:value` on a `<select multiple>` reads and writes an array
+- Going to a page that imports more than 25 modules no longer asks for addresses that are not there (404) when it downloads them ahead
+
 ## 0.2.0
 
 - **[Commands and schedules](/docs/commands)**: work written in `app/commands` runs without the server, with typed and checked arguments, and at set times with a `schedule`. For your own server and Cloudflare Workers; experimental on Vercel and Netlify (not tried on real deployments yet). Works with a Rust server too

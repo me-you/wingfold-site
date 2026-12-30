@@ -37,6 +37,7 @@ export const nav: NavGroup[] = [
       { slug: "components", en: "Components", ja: "コンポーネント" },
       { slug: "compiler", en: "How the Compiler Works", ja: "コンパイラの仕組み" },
       { slug: "type-checking", en: "Type Checking", ja: "型チェック" },
+      { slug: "testing", en: "Testing", ja: "テスト" },
     ],
   },
   {
@@ -84,7 +85,6 @@ export const nav: NavGroup[] = [
       { slug: "websocket", en: "WebSocket", ja: "WebSocket" },
       { slug: "errors-redirects", en: "Errors & Redirects", ja: "エラーとリダイレクト" },
       { slug: "security", en: "Security", ja: "セキュリティ" },
-      { slug: "testing", en: "Testing", ja: "テスト" },
       { slug: "openapi", en: "OpenAPI", ja: "OpenAPI" },
       { slug: "dev-server", en: "Dev Server & DevTools", ja: "開発サーバーと DevTools" },
     ],

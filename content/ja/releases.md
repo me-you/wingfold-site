@@ -2,6 +2,29 @@
 description: Wingfold の版ごとの変更と、これからの予定です。
 ---
 
+## 0.3.0
+
+- **[`wingfold test`](/docs/testing)**：コンポーネント・ページ・API のテストを 1 つのコマンドで動かせます。`.wf` をそのまま import でき、Kit を使わないプロジェクトでも、Rust のサーバーでも使えます。`--frontend`・`--backend`・`--name`・`--watch` で絞れます。新しいアプリの `npm test` もこれになりました
+- `@wingfold/runtime/testing` の `render` で、コンポーネントを描いてクリックや入力を試せます。`@wingfold/vite` を入れた Vitest でも使えます
+- `wingfold create --ci github` で、確認とテストをする GitHub Actions のワークフローができます
+- Kit の本番ビルドは、[アプリが使うランタイムだけ](/docs/assets)を配ります。新しいアプリの共通の JS は、brotli で 8.9 KB から 7.0 KB になりました
+- `wingfold` コマンドのバイナリが約 3 分の 1 小さくなりました
+- `export { a } from "./b.ts"` のような再エクスポートと、`import("./Late.wf")` が動くようになりました。そこから読み込むコンポーネントのスタイルも配られます
+- 要素の `{...props}` に入っている `onclick` などの関数が、ハンドラとして呼ばれるようになりました
+- `@wingfold/vite` のサーバーレンダリングで、コンポーネントが import するコンポーネントを見つけられるようになりました
+
+**更新するときの注意**
+
+- `@wingfold/runtime` は、コンパイルに使う `@wingfold/cli`・`@wingfold/vite` と同じ版にそろえてください
+- サーバー専用のモジュール（`*.server.ts` など）をブラウザ側のモジュールから再エクスポートしていると、ビルドが止まります
+
+## 0.2.1
+
+- `<svg>` の中の `{#if}`・`{#each}`・`{#await}`・スニペット・コンポーネントに書いた図形が表示されるようになりました（`<math>` も同じ）
+- 選択肢が `{#each}` などから来る `<select>` でも、`bind:value` と `value` が正しい選択肢を選びます。サーバーの HTML でも選ばれた状態になります
+- `<select multiple>` の `bind:value` が、配列を読み書きするようになりました
+- 25 個を超えるモジュールを import するページへの移動で、先読みが 404 になる不具合を直しました
+
 ## 0.2.0
 
 - **[コマンドと定期実行](/docs/commands)**：`app/commands` に書いた処理を、サーバーを通さずに動かせます。引数は型付きで確かめ、`schedule` を書けば決まった時刻に動きます。自分のサーバーと Cloudflare Workers に対応し、Vercel と Netlify は実験的です（実際のデプロイではまだ試していません）。Rust のサーバーでも使えます

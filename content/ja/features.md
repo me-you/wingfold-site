@@ -78,7 +78,7 @@ description: Wingfold でできることの一覧です。使い方ごとに、�
 | OpenAPI | エンドポイントのスキーマから OpenAPI 3.1 と確認用ページを作る | [OpenAPI](/docs/openapi) |
 | `<head>` の追加 | 外部スクリプトと JSON-LD をページごとに入れる | [script と JSON-LD](/docs/head) |
 | データベース | 特定の DB に縛られない。SQLite・PostgreSQL・MySQL などを npm のドライバーで使う。雛形は SQLite・PostgreSQL・MySQL × Drizzle・Prisma（`wingfold create --db … --orm …`）。Rust は SQLx | [データベース](/docs/database) |
-| テスト | 本番と同じビルドのアプリを、サーバーなしでテストから呼ぶ | [テスト](/docs/testing) |
+| テスト | `wingfold test` で、コンポーネント・ページ・API をまとめてテストする。Rust のサーバーでは `cargo test` も動かす | [テスト](/docs/testing) |
 
 ## パフォーマンス（Kit）
 

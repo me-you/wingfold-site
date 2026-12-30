@@ -108,7 +108,7 @@ docker exec app-mysql mysql -uroot -proot -e "CREATE DATABASE app_test"
 TEST_DATABASE_URL=mysql://root:root@localhost:3306/app_test npm test
 ```
 
-The Rust templates use the same variable (`TEST_DATABASE_URL=… cargo test`). How tests call the app: [Testing](/docs/testing).
+The Rust templates use the same variable (`TEST_DATABASE_URL=… cargo test`). How tests call the app, and how to run the test files in parallel: [Testing](/docs/testing).
 
 ## Where things go
 

@@ -78,7 +78,7 @@ description: Everything Wingfold can do, by way of using it: which features each
 | OpenAPI | OpenAPI 3.1 and a page to try it, from the endpoints' schemas | [OpenAPI](/docs/openapi) |
 | Additions to `<head>` | external scripts and JSON-LD per page | [Scripts & JSON-LD](/docs/head) |
 | Databases | not tied to one: SQLite, PostgreSQL, MySQL and others through their npm drivers; templates for SQLite, PostgreSQL and MySQL with Drizzle or Prisma (`wingfold create --db … --orm …`); SQLx for Rust | [Databases](/docs/database) |
-| Testing | the production build of the app, called from tests without a server | [Testing](/docs/testing) |
+| Testing | `wingfold test` runs the tests of components, pages and APIs together, and `cargo test` with a Rust server | [Testing](/docs/testing) |
 
 ## Performance (Kit)
 

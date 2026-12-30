@@ -17,6 +17,7 @@ import { mount, mount_props, hydrate, state, get, set, effect, untrack, flush } 
 | `@wingfold/runtime/engine-worker` | `<script worker>` のコンポーネントが使う部分 |
 | `@wingfold/runtime/heavy` | `$derived.heavy` が使う部分 |
 | `@wingfold/runtime/spa`・`/spa/testing` | [SPA ルーター](/docs/spa-router)と、ルーターなしで表示中のルートを決めるテスト用の関数 |
+| `@wingfold/runtime/testing` | [テスト](/docs/testing)でコンポーネントを描く `render` |
 | `@wingfold/runtime/server` | `wingfold build --ssr` でビルドしたコンポーネントの[サーバーレンダリング](/docs/server-rendering) |
 | `@wingfold/runtime/react`・`/vue` | Wingfold の中で React・Vue のコンポーネントを使う（[npm のライブラリ](/docs/npm-libraries)） |
 

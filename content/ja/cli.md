@@ -12,10 +12,11 @@ wingfold kit dev app                # 開発サーバー（保存するとビル
 wingfold kit build app --out dist   # 本番用にビルドする
 wingfold kit run app cleanup        # app/commands のコマンドを動かす（名前なしで一覧）
 wingfold check app --types          # Wingfold の診断と TypeScript の型チェック
+wingfold test                       # テストを動かす
 wingfold fmt app                    # マークアップの字下げを整える
 ```
 
-## コンポーネントだけをビルドする（Kit なし）
+## コンポーネントだけをビルドする
 
 ```sh
 wingfold build src --out dist               # 既定：コンポーネントごとに実行方式を自動で選ぶ
@@ -42,10 +43,11 @@ wingfold shadow src/App.wf          # 型チェックに使う TypeScript（--js
 
 | コマンド | オプション |
 |---|---|
-| `wingfold create <dir>` | `--no-ai`（AI 向けのファイルを作らない）・`--db sqlite\|postgres\|mysql`・`--orm drizzle\|prisma`・`--rust`（Rust のサーバー）・`--shuttle`・`--wingfold-path <dir>`・`--wingfold-git <url>`・`--wingfold-version <v>` |
+| `wingfold create <dir>` | `--no-ai`（AI 向けのファイルを作らない）・`--db sqlite\|postgres\|mysql`・`--orm drizzle\|prisma`・`--ci github`（確認とテストをするワークフロー）・`--rust`（Rust のサーバー）・`--shuttle`・`--wingfold-path <dir>`・`--wingfold-git <url>`・`--wingfold-version <v>` |
 | `wingfold kit dev <app>` | `--port 3000`・`--runtime node\|bun\|deno`・`--title <text>` |
 | `wingfold kit build <app> --out <dir>` | `--title <text>`・`--no-minify`・`--no-compress`・`--no-hash`・`--adapter vercel\|netlify`・`--runtime node,bun,deno,workers` |
 | `wingfold kit run <app> [<コマンド> …]` | `--runtime node\|bun\|deno`（コマンドの名前より前に書く）。名前のあとは、そのコマンドの引数。[コマンドと定期実行](/docs/commands) |
+| `wingfold test [<files\|dirs…>]` | `--frontend`・`--backend`・`--name <文字列\|/正規表現/>`・`--watch`・`--workers <n>`・`--isolate`（全ファイルを別々のプロセスで）・`--reporter <名前>`・`--app <dir>`（Kit のアプリのフォルダ。既定は `app`）。[テスト](/docs/testing) |
 | `wingfold build <files\|dirs…> --out <dir>` | `--runtime <spec>`・`--ssr`・`--auto`・`--static-js`・`--wasm`・`--dynamic-js`・`--wasm-load fetch\|import\|embed`・`--worker-files`（Web Worker を Blob ではなくファイルから作る。`worker-src 'self'` の環境向け。[Web Worker](/docs/workers)）・`--wat`・`--dev`（デバッグパネルと DevTools 拡張を使える） |
 | `wingfold check <files\|dirs…>` | `--explain`・`--perf`・`--json`・`--types`・`--emit-dts`（`<名前>.d.wf.ts` を出力）・`--tsc <path>`・`--root <dir>` |
 | `wingfold fmt <files\|dirs…>` | `--check`（確認だけ）・`--stdin`・`--indent <n>`・`--tabs` |

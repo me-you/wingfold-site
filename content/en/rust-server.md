@@ -200,6 +200,7 @@ The features of Kit's TypeScript server are now all available with Rust too. The
   - Cookies are kept and sent with the next requests
   - Replies are inspected with `.status`, `.text()`, `.json()`, `.header()` and `.props()` (the props passed to the page)
   - The template has `src/tests.rs`, so `cargo test` works right away
+- **All tests at once**: `wingfold test` runs the tests of components and the like, and then `cargo test` ([Testing](/docs/testing))
 
 `examples/kit-app-rs` shows them together with typed environment variables: login (`/api/login`, `/api/me`), streaming posts on `/users/[id]`, caching on `/stats`, prerendering `/about`, English under `/en`, chat on `/chat/[room]`, `/api/upload`, `/api-docs`, and the tests in `src/tests.rs`.
 

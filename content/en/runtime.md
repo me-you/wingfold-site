@@ -17,6 +17,7 @@ The runtime has several entry points, and an app loads only what its components 
 | `@wingfold/runtime/engine-worker` | what `<script worker>` components use |
 | `@wingfold/runtime/heavy` | what `$derived.heavy` uses |
 | `@wingfold/runtime/spa`, `/spa/testing` | the [SPA router](/docs/spa-router), and test helpers that set the current route without a router |
+| `@wingfold/runtime/testing` | `render`, which mounts a component in a [test](/docs/testing) |
 | `@wingfold/runtime/server` | [server rendering](/docs/server-rendering) of components built with `wingfold build --ssr` |
 | `@wingfold/runtime/react`, `/vue` | React and Vue components inside Wingfold ([npm libraries](/docs/npm-libraries)) |
 

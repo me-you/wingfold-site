@@ -206,6 +206,7 @@ TypeScript 版の Kit にある機能は、これで Rust 版にもひととお�
   - Cookie は覚えていて、次のリクエストで送る。
   - 返事は `.status`・`.text()`・`.json()`・`.header()`・`.props()`（ページに渡した props）で調べる。
   - 雛形にも `src/tests.rs` があるので、`cargo test` ですぐ試せる。
+- **まとめてテスト**：`wingfold test` は、コンポーネントなどのテストと `cargo test` を続けて動かす（[テスト](/docs/testing)）。
 
 型付きの環境変数と組み合わせた例が、`examples/kit-app-rs` にある。中身は、ログイン（`/api/login`・`/api/me`）、`/users/[id]` の投稿のストリーミング、`/stats` のキャッシュ、`/about` の事前レンダリング、`/en` の英語、`/chat/[room]` のチャット、`/api/upload`、`/api-docs`、そして `src/tests.rs` のテスト。
 

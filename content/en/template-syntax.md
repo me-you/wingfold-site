@@ -36,13 +36,13 @@ The markup of a `.wf` file is HTML with TypeScript expressions in `{…}`. This 
 <img src={url} alt="Photo: {title}" />   <!-- an expression, an expression inside a string -->
 <input disabled={busy} />                <!-- false, null and undefined leave the attribute out -->
 <a {href}>Link</a>                       <!-- short for href={href} -->
-<button {...rest}>OK</button>            <!-- spreads an object's entries as attributes -->
+<button {...rest}>OK</button>            <!-- spreads an object's entries as attributes and handlers -->
 ```
 
 - `attr={expr}` sets the attribute to the value. With `false`, `null` or `undefined` the attribute is left out; with `true` it is set without a value (`disabled`, …)
 - `"…{expr}…"` mixes expressions into a string
 - `{name}` is short for `name={name}`
-- `{...obj}` spreads an object's keys and values as attributes; common for passing the rest of `$props()` (`...rest`) on to an element
+- `{...obj}` spreads an object's keys and values as attributes, and functions such as `onclick` as handlers. For the same name, what is written later wins. Common for passing the rest of `$props()` (`...rest`) on to an element
 - When a value changes, only that attribute is updated
 
 ## Events
