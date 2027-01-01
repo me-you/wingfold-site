@@ -34,9 +34,12 @@ npx @wingfold/cli create my-app --db mysql --orm prisma      # Prisma ＋ MySQL
 |---|---|
 | SQLite | `file:local.db`（Rust は `sqlite:local.db`）。Turso なら `libsql://…` と `DATABASE_AUTH_TOKEN` |
 | PostgreSQL | `postgres://postgres:postgres@localhost:5432/app` |
-| MySQL | `mysql://root:root@localhost:3306/app` |
+| MySQL | `mysql://root:root@localhost:3306/app?allowPublicKeyRetrieval=true`（Rust は `?` から後ろなし） |
 
 PostgreSQL・MySQL の既定の値は、下の「Docker で手元にデータベースを用意する」の設定に合わせてあります。本番では環境変数 `DATABASE_URL` で接続先を渡します。
+
+> [!WARNING]
+> `allowPublicKeyRetrieval=true` は、TLS なしで MySQL 8 以降にログインするための設定です。手元のデータベースだけで使い、本番では外して TLS で接続してください。0.3.0 以前に作ったアプリで `caching_sha2_password` のエラーが出るときは、`app/wf.json` と `drizzle.config.ts`（Prisma は `prisma.config.ts`）の既定の接続先に足します。
 
 ### コマンド
 
@@ -105,7 +108,7 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/app_test npm test
 
 # MySQL
 docker exec app-mysql mysql -uroot -proot -e "CREATE DATABASE app_test"
-TEST_DATABASE_URL=mysql://root:root@localhost:3306/app_test npm test
+TEST_DATABASE_URL="mysql://root:root@localhost:3306/app_test?allowPublicKeyRetrieval=true" npm test
 ```
 
 Rust の雛形も同じ環境変数で動きます（`TEST_DATABASE_URL=… cargo test`）。テストのファイルを並べて動かす方法と、アプリの呼び出し方は[テスト](/docs/testing)を参照。

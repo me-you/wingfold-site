@@ -1282,9 +1282,9 @@ dependencies = [
 
 [[package]]
 name = "wingfold_ir"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "145bda7f12fa27c223749aa480901d39c9e04e06ea27c9ba0440e30d3c31f4e1"
+checksum = "4628ffe9829bd6f8efe0e0375fb724664561d124d11a760eac8ae3384dff485e"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -1298,9 +1298,9 @@ dependencies = [
 
 [[package]]
 name = "wingfold_js"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea7a7a6b935c1a648492066b78340e6fc1630cdd19be20f3551e136b80bf7348"
+checksum = "073698f9d2ee100ac194ce44cf346f17d98d4c588a91c2184cde0bab74cbfc28"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -1332,18 +1332,18 @@ dependencies = [
 
 [[package]]
 name = "wingfold_syntax"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "595f504fa3654f0be1dd229013409aaaf3cf9a5eb9c47fbf35a44adf03d89168"
+checksum = "a4434e679e56e143a359dd0e1451394ed0163513c1ae7d74daa2e8df2f6076b6"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "wingfold_types"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d4eb6f3def0aacc3bcd0298aa3bd361f1a40a39734b4049a8de72d1740edf15"
+checksum = "1bc61f9f647823312cbff531c0dd0386fae879ca8c45957411dbe105dd8e12f9"
 dependencies = [
  "oxc_allocator",
  "oxc_ast",
@@ -1354,9 +1354,9 @@ dependencies = [
 
 [[package]]
 name = "wingfold_wasm"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "efdcdd4807a301112a0f7f84232b9af3230f618f22480e046489b773f0cce06d"
+checksum = "fd0b7a6a3b55c2491f8ce2b246d8b9c2fb5cd594cccc41e5a53aafdbf245e584"
 dependencies = [
  "bytemod-proto",
  "oxc_allocator",

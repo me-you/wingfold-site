@@ -2,6 +2,10 @@
 description: Wingfold の版ごとの変更と、これからの予定です。
 ---
 
+## 0.3.1
+
+- `wingfold create --db mysql` で作ったアプリが、手元の MySQL 8 以降に接続できるようになりました。0.3.0 以前に作ったアプリの直し方は[データベース](/docs/database)にあります
+
 ## 0.3.0
 
 - **[`wingfold test`](/docs/testing)**：コンポーネント・ページ・API のテストを 1 つのコマンドで動かせます。`.wf` をそのまま import でき、Kit を使わないプロジェクトでも、Rust のサーバーでも使えます。`--frontend`・`--backend`・`--name`・`--watch` で絞れます。新しいアプリの `npm test` もこれになりました

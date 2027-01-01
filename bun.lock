@@ -20,9 +20,9 @@
         "@replit/codemirror-lang-svelte": "^6.0.0",
         "@tailwindcss/cli": "^4.3.5",
         "@types/bun": "^1.4.5",
-        "@wingfold/cli": "^0.3.0",
-        "@wingfold/kit": "^0.3.0",
-        "@wingfold/runtime": "^0.3.0",
+        "@wingfold/cli": "^0.3.1",
+        "@wingfold/kit": "^0.3.1",
+        "@wingfold/runtime": "^0.3.1",
         "marked": "^18.4.1",
         "shiki": "^4.6.1",
         "tailwindcss": "^4.3.5",
@@ -185,21 +185,21 @@
 
     "@ungap/structured-clone": ["@ungap/structured-clone@1.4.0", "", {}, "sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ=="],
 
-    "@wingfold/cli": ["@wingfold/cli@0.3.0", "", { "optionalDependencies": { "@wingfold/cli-darwin-arm64": "0.3.0", "@wingfold/cli-darwin-x64": "0.3.0", "@wingfold/cli-linux-arm64": "0.3.0", "@wingfold/cli-linux-x64": "0.3.0", "@wingfold/cli-win32-x64": "0.3.0" }, "bin": { "wf": "bin/wingfold.js", "wingfold": "bin/wingfold.js" } }, "sha512-PD1C7wvAAdKYJLck1T1PzmHsg0DQ+oPiAJWRm699KPApCNJA3RaWcFYAk2BaENyXcRnfdKOa6LIReJxYTcWSmg=="],
+    "@wingfold/cli": ["@wingfold/cli@0.3.1", "", { "optionalDependencies": { "@wingfold/cli-darwin-arm64": "0.3.1", "@wingfold/cli-darwin-x64": "0.3.1", "@wingfold/cli-linux-arm64": "0.3.1", "@wingfold/cli-linux-x64": "0.3.1", "@wingfold/cli-win32-x64": "0.3.1" }, "bin": { "wf": "bin/wingfold.js", "wingfold": "bin/wingfold.js" } }, "sha512-QhL2xwiALIe5O3tNFzUBzBxUxKj7oibmudgLEFfNK7ZUI8o4jA+2CmKodRvf5WuSbI3q0cqtxVBBseiyqCgSkQ=="],
 
-    "@wingfold/cli-darwin-arm64": ["@wingfold/cli-darwin-arm64@0.3.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-ftvpHRxcZFZdimDO25lMoUITbOY0ljPGnJzTVIec0paq/94n2SjXmr9GqM2ScUvQUMwltuNv3RVOM0MGhKItSA=="],
+    "@wingfold/cli-darwin-arm64": ["@wingfold/cli-darwin-arm64@0.3.1", "", { "os": "darwin", "cpu": "arm64" }, "sha512-Tq9A43+9WKZLLZ0aRT8glpSuzlPavCrEJajbaPDwuDfd+CMh1JOxoFnGp/wqJgiChImHVHTvO7+1jzb9Xc809A=="],
 
-    "@wingfold/cli-darwin-x64": ["@wingfold/cli-darwin-x64@0.3.0", "", { "os": "darwin", "cpu": "x64" }, "sha512-ql8LVKRYG2FxzFMXUln9Byf3DAdTwUT6kUlap4qXPo7DG3iZhdHyfVmwbbvbIhrpc1TKuvEwj7MAfV3nK8znxQ=="],
+    "@wingfold/cli-darwin-x64": ["@wingfold/cli-darwin-x64@0.3.1", "", { "os": "darwin", "cpu": "x64" }, "sha512-RFj9I1pYUMOiKmwBBoomHNgY4bQx5/1XWgjJ04peual+842WUlNXWBEA2z5G4vjW70lzVPYH+9ygbDX1Y2smVw=="],
 
-    "@wingfold/cli-linux-arm64": ["@wingfold/cli-linux-arm64@0.3.0", "", { "os": "linux", "cpu": "arm64" }, "sha512-yFZBDN5BfE85dDa5re1ncMuNBll+CbXFZ0w74iCbU0Xo6L/x/DYHItJJMyKnGcHXB60pM9YueTlgyH1VRZWSDw=="],
+    "@wingfold/cli-linux-arm64": ["@wingfold/cli-linux-arm64@0.3.1", "", { "os": "linux", "cpu": "arm64" }, "sha512-Mws7QbulosBe7f3WwEbBIYpq0JiUcEI+IyUiDmy9wJxGLUKqOhM0KB1sKyoO5JxX3WFcDUPvabPVUkf/X5WgwQ=="],
 
-    "@wingfold/cli-linux-x64": ["@wingfold/cli-linux-x64@0.3.0", "", { "os": "linux", "cpu": "x64" }, "sha512-61K9BLy27PGwmSVKVed00ZHT2E4y3PJJhCFoU0tLne3CtVsKernk77+Z2NaXepH6VhNZbcS03VxfSt74CjCU6A=="],
+    "@wingfold/cli-linux-x64": ["@wingfold/cli-linux-x64@0.3.1", "", { "os": "linux", "cpu": "x64" }, "sha512-AnREsMsKSbxL11nqn52ATli0MdVRdasH4Mtr13OVITwyO+nTqUvB0IQlTgr75477eEpXt55kCzkufxQBDbj6Fw=="],
 
-    "@wingfold/cli-win32-x64": ["@wingfold/cli-win32-x64@0.3.0", "", { "os": "win32", "cpu": "x64" }, "sha512-KL5OOPW/jpczl2ihyxDTenL3bgqExB8LmHU2kN7OuyxYSl6Ix+H+pwY/0S0UVasSii6qaUr1KkxdcCbGQaV+3g=="],
+    "@wingfold/cli-win32-x64": ["@wingfold/cli-win32-x64@0.3.1", "", { "os": "win32", "cpu": "x64" }, "sha512-NxB5BisfLcEoFG6l/AgxK5phQOBWIDl33ma46RqXRA84n+LJExq3shsgPQ77lUwKQUR9kb8JtglzExFgizf7xA=="],
 
-    "@wingfold/kit": ["@wingfold/kit@0.3.0", "", { "dependencies": { "@wingfold/runtime": "0.3.0" } }, "sha512-04A5ZLPFwPF8sfYr4jQKJW0HfC5lK8r6GXGBi/AatyIFKoadywdNcJgDEwsKm7DEzTAOw6b5ZeHWstDnnfAPhA=="],
+    "@wingfold/kit": ["@wingfold/kit@0.3.1", "", { "dependencies": { "@wingfold/runtime": "0.3.1" } }, "sha512-Bz/CMHKHY2KHmjbxt3PFusBaDVtzKuUikwaT+9Xfk6k8sH5lUuv0D/0p4bsy6lzCU8Td0Ue86KbYxrs35QvGYA=="],
 
-    "@wingfold/runtime": ["@wingfold/runtime@0.3.0", "", {}, "sha512-WL96l6t7Z6u5Ia3VcgVjECpcysZ5KuHR96DKM5pOvNE9/0Fe9cnwYUFH7bsQ/s69pHk2zeqPI0ff7Y80JQrZOA=="],
+    "@wingfold/runtime": ["@wingfold/runtime@0.3.1", "", {}, "sha512-MF1bpyt/Gka9pGHX5zvE+m60NahduHl4knAsIIXtX84fnBJ6xt+z54HR56NpbiJn386ZXNLwsIWwxriu3mw7XA=="],
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 

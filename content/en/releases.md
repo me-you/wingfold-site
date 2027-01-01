@@ -2,6 +2,10 @@
 description: What changed in each version of Wingfold, and what is planned.
 ---
 
+## 0.3.1
+
+- Apps made with `wingfold create --db mysql` connect to a local MySQL 8 or later. To fix an app made with 0.3.0 or earlier, see [Database](/docs/database)
+
 ## 0.3.0
 
 - **[`wingfold test`](/docs/testing)** runs the tests of components, pages and APIs with one command. Test files import `.wf` as they are, in a project with or without Kit and with a Rust server. Narrow it down with `--frontend`, `--backend`, `--name` and `--watch`. `npm test` of new apps uses it

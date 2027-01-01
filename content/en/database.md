@@ -34,9 +34,12 @@ Every combination adds:
 |---|---|
 | SQLite | `file:local.db` (`sqlite:local.db` for Rust). For Turso, `libsql://…` and `DATABASE_AUTH_TOKEN` |
 | PostgreSQL | `postgres://postgres:postgres@localhost:5432/app` |
-| MySQL | `mysql://root:root@localhost:3306/app` |
+| MySQL | `mysql://root:root@localhost:3306/app?allowPublicKeyRetrieval=true` (for Rust, without the part from `?`) |
 
 The PostgreSQL and MySQL defaults match the Docker setup below. In production, pass the connection in the `DATABASE_URL` environment variable.
+
+> [!WARNING]
+> `allowPublicKeyRetrieval=true` lets the app log in to MySQL 8 or later without TLS. Use it only for a database on your computer: in production, leave it out and connect over TLS. If an app made with 0.3.0 or earlier stops with an error about `caching_sha2_password`, add it to the default in `app/wf.json` and `drizzle.config.ts` (`prisma.config.ts` for Prisma).
 
 ### Commands
 
@@ -105,7 +108,7 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/app_test npm test
 
 # MySQL
 docker exec app-mysql mysql -uroot -proot -e "CREATE DATABASE app_test"
-TEST_DATABASE_URL=mysql://root:root@localhost:3306/app_test npm test
+TEST_DATABASE_URL="mysql://root:root@localhost:3306/app_test?allowPublicKeyRetrieval=true" npm test
 ```
 
 The Rust templates use the same variable (`TEST_DATABASE_URL=… cargo test`). How tests call the app, and how to run the test files in parallel: [Testing](/docs/testing).
